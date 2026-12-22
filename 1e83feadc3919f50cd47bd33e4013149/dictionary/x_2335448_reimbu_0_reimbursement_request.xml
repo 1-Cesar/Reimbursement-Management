@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="d5dcf6f9c3111390cd47bd33e4013141" extends="task" label="Reimbursement Request" max_length="40" name="x_2335448_reimbu_0_reimbursement_request" type="collection">
+        <element label="Category" max_length="32" name="category" reference="x_2335448_reimbu_0_reimbursement_category" type="reference"/>
+        <element label="Amount (USD)" max_length="20" name="amount_usd" type="decimal"/>
+        <element choice="1" label="Currency integration status" max_length="40" name="currency_integration_status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Integration error" sequence="2" value="integration_error"/>
+                <element inactive_on_update="false" label="Integration success" sequence="1" value="integration_success"/>
+            </choice>
+        </element>
+        <element label="Currency integration error message" max_length="255" name="currency_integration_error_message" type="string"/>
+        <element label="Amount (BRL)" max_length="20" name="amount_brl" type="decimal"/>
+        <element label="Rejection reason" max_length="4555" name="rejection_reason" type="string"/>
+        <element label="Expense date" max_length="40" name="expense_date" type="glide_date"/>
+        <element label="Requested for" max_length="32" name="requested_for" reference="sys_user" type="reference"/>
+    </element>
+</database>
