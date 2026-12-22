@@ -12,6 +12,6 @@
         <element label="Amount (BRL)" max_length="20" name="amount_brl" type="decimal"/>
         <element label="Rejection reason" max_length="4555" name="rejection_reason" type="string"/>
         <element label="Expense date" max_length="40" name="expense_date" type="glide_date"/>
-        <element label="Requested for" max_length="32" name="requested_for" reference="sys_user" type="reference"/>
+        <element default="javascript:gs.getUserID();" dynamic_default_value="90d1921e5f510100a9ad2572f2b477fe" label="Requested for" max_length="32" name="requested_for" reference="sys_user" type="reference" use_dynamic_default="true"/>
     </element>
 </database>
