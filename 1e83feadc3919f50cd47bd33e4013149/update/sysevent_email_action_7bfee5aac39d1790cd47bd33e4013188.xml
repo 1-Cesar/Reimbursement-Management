@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sysevent_email_action">
+    <sysevent_email_action action="INSERT_OR_UPDATE">
+        <action_insert>false</action_insert>
+        <action_update>false</action_update>
+        <active>true</active>
+        <advanced_condition/>
+        <affected_field_on_event/>
+        <category display_value="Uncategorized" name="Uncategorized">c97d83137f4432005f58108c3ffa917a</category>
+        <collection>x_2335448_reimbu_0_reimbursement_request</collection>
+        <condition/>
+        <content_type>text/html</content_type>
+        <default_digest>false</default_digest>
+        <default_interval/>
+        <description>Notifies the requester when the reimbursement request is approved</description>
+        <digest_from/>
+        <digest_html/>
+        <digest_reply_to/>
+        <digest_separator_html><![CDATA[<p>&nbsp;</p>
+<hr>
+<p>&nbsp;</p>]]></digest_separator_html>
+        <digest_separator_text><![CDATA[\n--------------------------------------------------------------------------------\n]]></digest_separator_text>
+        <digest_subject/>
+        <digest_template/>
+        <digest_text/>
+        <digest_type>single</digest_type>
+        <digestable>false</digestable>
+        <enable_dynamic_translation>false</enable_dynamic_translation>
+        <event_name>activate.life.cycle.migration</event_name>
+        <event_parm_1>false</event_parm_1>
+        <event_parm_2>false</event_parm_2>
+        <exclude_delegates>false</exclude_delegates>
+        <force_delivery>false</force_delivery>
+        <from/>
+        <generation_type>triggered</generation_type>
+        <importance/>
+        <include_attachments>false</include_attachments>
+        <item>event.parm1</item>
+        <item_table/>
+        <mandatory>false</mandatory>
+        <message/>
+        <message_html><![CDATA[<table style="background-color: #f4f6f8; padding: 24px 0; font-family: Arial,Helvetica,sans-serif;" border="0" width="100%" cellspacing="0" cellpadding="0">
+<tbody>
+<tr>
+<td align="center">
+<table style="max-width: 600px; width: 100%; background-color: #ffffff; border-radius: 8px; overflow: hidden; border: 1px solid #e1e4e8;" border="0" width="600" cellspacing="0" cellpadding="0">
+<tbody><!-- Header -->
+<tr>
+<td style="background-color: #032d42; padding: 20px 32px;"><span style="color: #ffffff; font-size: 18px; font-weight: bold; letter-spacing: 0.5px;">Reimbursement Management</span></td>
+</tr>
+<!-- Status bar -->
+<tr>
+<td style="background-color: #2e7d32; padding: 12px 32px;"><span style="color: #ffffff; font-size: 14px; font-weight: bold;">✔&nbsp; REQUEST APPROVED</span></td>
+</tr>
+<!-- Body -->
+<tr>
+<td style="padding: 32px;">
+<p style="margin: 0 0 16px 0; font-size: 16px; color: #1f2933;">Hello, <strong>${requested_for.first_name}</strong>.</p>
+<p style="margin: 0 0 24px 0; font-size: 15px; color: #3e4c59; line-height: 22px;">Good news! Your reimbursement request <strong>${number}</strong> was approved and is now awaiting payment.</p>
+<!-- Details -->
+<table style="border: 1px solid #e1e4e8; border-radius: 6px; margin-bottom: 24px;" border="0" width="100%" cellspacing="0" cellpadding="0">
+<tbody>
+<tr>
+<td style="padding: 12px 16px; background-color: #f8f9fa; font-size: 13px; color: #616e7c; width: 35%; border-bottom: 1px solid #e1e4e8;">Number</td>
+<td style="padding: 12px 16px; font-size: 14px; color: #1f2933; font-weight: bold; border-bottom: 1px solid #e1e4e8;">${number}</td>
+</tr>
+<tr>
+<td style="padding: 12px 16px; background-color: #f8f9fa; font-size: 13px; color: #616e7c; border-bottom: 1px solid #e1e4e8;">Category</td>
+<td style="padding: 12px 16px; font-size: 14px; color: #1f2933; border-bottom: 1px solid #e1e4e8;">${category}</td>
+</tr>
+<tr>
+<td style="padding: 12px 16px; background-color: #f8f9fa; font-size: 13px; color: #616e7c; border-bottom: 1px solid #e1e4e8;">Amount (BRL)</td>
+<td style="padding: 12px 16px; font-size: 14px; color: #1f2933; border-bottom: 1px solid #e1e4e8;">R$ ${amount_brl}</td>
+</tr>
+<tr>
+<td style="padding: 12px 16px; background-color: #f8f9fa; font-size: 13px; color: #616e7c; border-bottom: 1px solid #e1e4e8;">Expense date</td>
+<td style="padding: 12px 16px; font-size: 14px; color: #1f2933; border-bottom: 1px solid #e1e4e8;">${expense_date}</td>
+</tr>
+<tr>
+<td style="padding: 12px 16px; background-color: #f8f9fa; font-size: 13px; color: #616e7c;">Status</td>
+<td style="padding: 12px 16px; font-size: 14px;"><span style="background-color: #e8f5e9; color: #2e7d32; padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: bold;">Awaiting Payment</span></td>
+</tr>
+</tbody>
+</table>
+<!-- Message -->
+<table border="0" width="100%" cellspacing="0" cellpadding="0">
+<tbody>
+<tr>
+<td style="background-color: #f1f8f2; border-left: 4px solid #2e7d32; padding: 16px 20px; border-radius: 4px;">
+<p style="margin: 0; font-size: 14px; color: #1f2933; line-height: 21px;">Your request was forwarded to the responsible team for payment. No further action is required at this time.</p>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+<!-- Footer -->
+<tr>
+<td style="background-color: #f8f9fa; padding: 16px 32px; border-top: 1px solid #e1e4e8;">
+<p style="margin: 0; font-size: 12px; color: #9aa5b1; line-height: 18px;">This is an automated message. Please do not reply to this email.</p>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>]]></message_html>
+        <message_list/>
+        <message_text/>
+        <name>Reimbursement Approved</name>
+        <omit_watermark>false</omit_watermark>
+        <order>100</order>
+        <push_message_only>false</push_message_only>
+        <recipient_fields>requested_for</recipient_fields>
+        <recipient_groups/>
+        <recipient_users/>
+        <reply_to/>
+        <send_self>true</send_self>
+        <sms_alternate/>
+        <style/>
+        <subject>Reimbursement request ${number} approved</subject>
+        <subscribable>false</subscribable>
+        <sys_class_name>sysevent_email_action</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-24 15:13:14</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>7bfee5aac39d1790cd47bd33e4013188</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_name>Reimbursement Approved</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="Reimbursement Management" source="x_2335448_reimbu_0">1e83feadc3919f50cd47bd33e4013149</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Reimbursement Management">1e83feadc3919f50cd47bd33e4013149</sys_scope>
+        <sys_update_name>sysevent_email_action_7bfee5aac39d1790cd47bd33e4013188</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-29 12:37:02</sys_updated_on>
+        <sys_version>2</sys_version>
+        <template display_value="Unsubscribe and Preferences">7ed0481f3b0b2200c869c2c703efc487</template>
+        <type>email</type>
+        <weight>0</weight>
+    </sysevent_email_action>
+</record_update>

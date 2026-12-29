@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="par_visualization">
+    <par_visualization action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <certified>false</certified>
+        <description>Average time from the creation of a reimbursement request until it is closed or rejected</description>
+        <macroponent display_value="Single score">d24d53f60350de7a652caf3188a46ed2</macroponent>
+        <name>Average Reimbursement Handling Time</name>
+        <properties>{"scoreSize":"auto","scoreAlignment":"start","headingPosition":"top","sparklineStyle":"area","scoreIcon":"","iconStyle":"background","showScoreDate":false,"useRelativeScoreTime":false,"showScoreUpdateTime":false,"showZero":true,"wrapElements":false,"newReporting":false,"enableAddZerosAtApi":true,"additionalGroupByConfig":[],"showHeader":true,"showTotalAggregate":false,"showSubAggregate":false,"showFirstGroupAggregate":false,"showSecondGroupAggregate":false,"hideMatrixAggregate":false,"lineClamp":1,"headerTitleAlignment":"start","wrapTitle":true,"showLoadingIndicator":false,"showHeaderSeparator":false,"contextMenuActions":[],"headingLevel":2,"showBorder":true,"bareBorder":false,"telemetry":null,"showDataPassthrough":false,"refreshRequest":"","showAdditionalGroupBySelector":false,"allowAdditionalGroupByPerMetric":false,"dataPassthrough":null,"sortByOrder":"desc","showChange":false,"showChangePercentage":false,"showTarget":false,"showForecast":false,"showForecastRange":false,"showTrend":false,"showConfidenceBand":false,"showGapPercentage":false,"showSparkline":false,"showMetricLabel":false,"showThreshold":false,"showComment":false,"followFilters":true,"showFilterIcon":true,"enableRealTimeUpdate":false,"enableDrilldown":true,"enableClickAndStay":false,"showDataTable":false,"enableCustomEmptyState":false,"emptyStateIllustration":"no-data","emptyStateHeading":"No data available.","emptyStateHeadingLevel":3,"emptyStateContent":"There are no scores available for the selected criteria. Contact your admin for more info.","emptyStateAlignment":"vertical-centered","hideDevSettings":false,"configPropModifiers":{},"showMaximumRange":false,"allowChangeDateRange":false,"showDateRangeByDefault":false,"applyDateRange":false,"numberOfPeriods":3,"showAbsolutePeriod":false,"autoAggregatePeriods":false,"scoreType":null,"showChangeFrom":false,"useCurrentDateForEnd":false,"period":"M","useDataCache":false,"cacheExpirationTime":0,"showCacheTime":true,"dateFormat":"default","showRefresh":true,"showExportOptions":true,"showFilterAsSeparateSeries":false,"userInfo":"@context.session.user","sharedContext":null,"colors":{},"filterConfigurations":"@state.parFilters","componentId":"biwi7xxa","filterPerMetric":[],"sortBy":"value","configVersion":"23.0.0-ci-SNAPSHOT","colorConfig":{"type":"default"},"dataSources":[{"isDatabaseView":false,"allowRealTime":true,"label":"Task SLA","sourceType":"table","tableOrViewName":"task_sla","filterQuery":"sla=2f130b26c3195790cd47bd33e401310c^stage=completed","preferredVisualizations":["d24d53f60350de7a652caf3188a46ed2"],"id":"dGFibGV0YXNrX3NsYTE3OTg1NDgyMjUwNzM=","dataCategories":["trend","group","simple"]}],"metrics":[{"dataSource":"dGFibGV0YXNrX3NsYTE3OTg1NDgyMjUwNzM=","id":"ZEdGaWJHVjBZWE5yWDNOc1lURTNPVGcxTkRneU1qVXdOek09MTc5ODU0ODIyNzc0OQ==","aggregateFunction":"AVG","axisId":"primary","aggregateField":"duration","durationFormat":{"customFormat":false}}],"headerTitle":"Average Reimbursement Handling Time","description":"Average time from the creation of a reimbursement request until it is closed or rejected","groupBy":null}</properties>
+        <requested_by/>
+        <required_translations>[{"comment":"","message":"Task SLA","code":"PAR_COMPONENT.3d8c7688c32513d0cd47bd33e4013166"},{"comment":"","message":"Average Reimbursement Handling Time","code":"PAR_COMPONENT.3d8c7688c32513d0cd47bd33e4013166"},{"comment":"","message":"Average time from the creation of a reimbursement request until it is closed or rejected","code":"PAR_COMPONENT.3d8c7688c32513d0cd47bd33e4013166"},{"comment":"","message":"No data available.","code":"PAR_COMPONENT.3d8c7688c32513d0cd47bd33e4013166"},{"comment":"","message":"There are no scores available for the selected criteria. Contact your admin for more info.","code":"PAR_COMPONENT.3d8c7688c32513d0cd47bd33e4013166"}]</required_translations>
+        <scheduled_count>0</scheduled_count>
+        <sys_class_name>par_visualization</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-29 12:41:19</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>global</sys_domain_path>
+        <sys_id>3d8c7688c32513d0cd47bd33e4013166</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_name>Average Reimbursement Handling Time</sys_name>
+        <sys_package display_value="Reimbursement Management" source="x_2335448_reimbu_0">1e83feadc3919f50cd47bd33e4013149</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Reimbursement Management">1e83feadc3919f50cd47bd33e4013149</sys_scope>
+        <sys_update_name>par_visualization_3d8c7688c32513d0cd47bd33e4013166</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-29 12:47:59</sys_updated_on>
+        <type>single_score</type>
+    </par_visualization>
+</record_update>

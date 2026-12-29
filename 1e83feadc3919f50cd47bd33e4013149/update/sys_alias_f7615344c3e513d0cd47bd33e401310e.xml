@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_alias">
+    <sys_alias action="INSERT_OR_UPDATE">
+        <configuration_template/>
+        <connection_type>http_connection</connection_type>
+        <description/>
+        <id>x_2335448_reimbu_0.Freecurrency_API</id>
+        <is_internal>false</is_internal>
+        <multiple_connections>false</multiple_connections>
+        <name>Freecurrency API</name>
+        <parent/>
+        <retry_policy display_value="Default HTTP Retry Policy">ef751ff07301330025d71afe2ff6a7f9</retry_policy>
+        <sys_class_name>sys_alias</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-29 14:13:10</sys_created_on>
+        <sys_id>f7615344c3e513d0cd47bd33e401310e</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_2335448_reimbu_0.Freecurrency_API</sys_name>
+        <sys_package display_value="Reimbursement Management" source="x_2335448_reimbu_0">1e83feadc3919f50cd47bd33e4013149</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Reimbursement Management">1e83feadc3919f50cd47bd33e4013149</sys_scope>
+        <sys_update_name>sys_alias_f7615344c3e513d0cd47bd33e401310e</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-29 14:13:10</sys_updated_on>
+        <type>credential</type>
+    </sys_alias>
+    <sys_translated_text action="delete_multiple" query="documentkey=f7615344c3e513d0cd47bd33e401310e"/>
+</record_update>

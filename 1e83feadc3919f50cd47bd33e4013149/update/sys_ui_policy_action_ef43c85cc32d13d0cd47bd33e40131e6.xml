@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ui_policy_action">
+    <sys_ui_policy_action action="INSERT_OR_UPDATE">
+        <cleared>false</cleared>
+        <disabled>true</disabled>
+        <field>rejection_reason</field>
+        <field_message/>
+        <field_message_type>none</field_message_type>
+        <mandatory>ignore</mandatory>
+        <sys_class_name>sys_ui_policy_action</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-29 17:50:46</sys_created_on>
+        <sys_id>ef43c85cc32d13d0cd47bd33e40131e6</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>rejection_reason</sys_name>
+        <sys_package display_value="Reimbursement Management" source="x_2335448_reimbu_0">1e83feadc3919f50cd47bd33e4013149</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Reimbursement Management">1e83feadc3919f50cd47bd33e4013149</sys_scope>
+        <sys_update_name>sys_ui_policy_action_ef43c85cc32d13d0cd47bd33e40131e6</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-29 17:50:46</sys_updated_on>
+        <table>x_2335448_reimbu_0_reimbursement_request</table>
+        <ui_policy display_value="Show Rejection reason only when State is Rejected">f7f20c50c36d13d0cd47bd33e4013183</ui_policy>
+        <value/>
+        <value_action>ignore</value_action>
+        <visible>true</visible>
+    </sys_ui_policy_action>
+    <sys_translated_text action="delete_multiple" query="documentkey=ef43c85cc32d13d0cd47bd33e40131e6"/>
+</record_update>

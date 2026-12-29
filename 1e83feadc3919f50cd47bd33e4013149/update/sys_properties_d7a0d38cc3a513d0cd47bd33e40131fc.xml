@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_properties">
+    <sys_properties action="INSERT_OR_UPDATE">
+        <choices/>
+        <description>Number of integration attempts for the Freecurrency API</description>
+        <ignore_cache>true</ignore_cache>
+        <is_private>false</is_private>
+        <name>x_2335448_reimbu_0.freecurrency_retry_count</name>
+        <read_roles/>
+        <suffix>freecurrency_retry_count</suffix>
+        <sys_class_name>sys_properties</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-29 14:09:47</sys_created_on>
+        <sys_id>d7a0d38cc3a513d0cd47bd33e40131fc</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_2335448_reimbu_0.freecurrency_retry_count</sys_name>
+        <sys_package display_value="Reimbursement Management" source="x_2335448_reimbu_0">1e83feadc3919f50cd47bd33e4013149</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Reimbursement Management">1e83feadc3919f50cd47bd33e4013149</sys_scope>
+        <sys_update_name>sys_properties_d7a0d38cc3a513d0cd47bd33e40131fc</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-29 14:09:47</sys_updated_on>
+        <type>integer</type>
+        <value>3</value>
+        <write_roles/>
+    </sys_properties>
+    <sys_translated_text action="delete_multiple" query="documentkey=d7a0d38cc3a513d0cd47bd33e40131fc"/>
+</record_update>

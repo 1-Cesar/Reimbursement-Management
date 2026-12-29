@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="catalog_ui_policy_action">
+    <catalog_ui_policy_action action="INSERT_OR_UPDATE">
+        <catalog_item display_value="Reimbursement Request">f3d0040ac3191390cd47bd33e4013132</catalog_item>
+        <catalog_variable>IO:abb54842c3591390cd47bd33e4013197</catalog_variable>
+        <cleared>false</cleared>
+        <disabled>ignore</disabled>
+        <field/>
+        <field_message>Expense date cannot be in the future.</field_message>
+        <field_message_type>error</field_message_type>
+        <mandatory>ignore</mandatory>
+        <order>100</order>
+        <sys_class_name>catalog_ui_policy_action</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-29 17:33:43</sys_created_on>
+        <sys_id>125f7788c32d13d0cd47bd33e4013141</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>expense_date</sys_name>
+        <sys_package display_value="Reimbursement Management" source="x_2335448_reimbu_0">1e83feadc3919f50cd47bd33e4013149</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Reimbursement Management">1e83feadc3919f50cd47bd33e4013149</sys_scope>
+        <sys_update_name>catalog_ui_policy_action_125f7788c32d13d0cd47bd33e4013141</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-29 17:33:43</sys_updated_on>
+        <table/>
+        <ui_policy display_value="Block future expense date">1b1ffb48c32d13d0cd47bd33e40131be</ui_policy>
+        <value/>
+        <value_action>clear_value</value_action>
+        <variable>expense_date</variable>
+        <variable_set/>
+        <visible>ignore</visible>
+    </catalog_ui_policy_action>
+    <sys_translated_text action="delete_multiple" query="documentkey=125f7788c32d13d0cd47bd33e4013141"/>
+</record_update>

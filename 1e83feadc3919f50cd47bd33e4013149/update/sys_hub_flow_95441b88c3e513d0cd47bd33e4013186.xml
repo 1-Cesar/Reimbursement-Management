@@ -1,0 +1,2882 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_hub_flow">
+    <sys_hub_flow action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <acls/>
+        <active>true</active>
+        <allow_high_security_roles>false</allow_high_security_roles>
+        <annotation/>
+        <attributes>browserActivatedIn=chrome,integrationActivatedIn=standalone,labelCacheCleanUpExecuted=true,timeFromCreateToActivate=1803000,viewActivatedIn=naturalLanguage</attributes>
+        <authored_on_release_version>29000</authored_on_release_version>
+        <callable_by_client_api>false</callable_by_client_api>
+        <category/>
+        <copied_from/>
+        <copied_from_name/>
+        <description>Converts the reimbursement amount from BRL to USD using the Freecurrency API</description>
+        <display_name_after_preview/>
+        <flow_priority>MEDIUM</flow_priority>
+        <generation_source/>
+        <internal_name>currency_integration</internal_name>
+        <label_cache>[{"name":"Created_1.current","label":"Trigger - Record Created➛Reimbursement Request Record","reference":"x_2335448_reimbu_0_reimbursement_request","reference_display":"Reimbursement Request","type":"reference","base_type":"reference","usedInstances":{"bee0294c-2603-4dca-853e-fae0f6f11e56":["record"],"3ef16266-bc93-493c-8e2f-73e54c5c3411":["record"],"b2f2a5c3-db10-4f5e-962f-434a97e683e9":["record"]},"attributes":{}},{"name":"fa44b7bd-9b49-41c2-acac-2f5c17d4c7d0.__action_status__.code","label":"6➛Action Status➛Code","reference":"","reference_display":"","type":"integer","base_type":"integer","column_name":"","choices":[{"order":0.0}],"usedInstances":{"3df5172a-142e-4f6d-8f43-bc6d67f1e662":["condition"]},"attributes":{"":""}},{"name":"flow_variable.integration_successful","label":"Flow Variables➛integration_successful","reference":"","reference_display":"","type":"boolean","base_type":"boolean","column_name":"","usedInstances":{"90b674ce-b347-421e-8b38-023ab71ae4c1":["condition"],"417b4809-f321-4d83-b971-51291139a455":["condition"]},"attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper","uiType":"boolean","uiUniqueId":"31ecfbd7-ba91-4108-b23e-3416cb908a5b","sourceUiUniqueId":"","sourceType":"","sourceId":""}},{"name":"fa44b7bd-9b49-41c2-acac-2f5c17d4c7d0.__action_status__.message","label":"6➛Action Status➛Message","reference":"","reference_display":"","type":"string","base_type":"string","column_name":"","choices":[{"order":0.0}],"usedInstances":{"2daca31e-589d-4d0d-8a9b-f700250212c1":["integration_error_message-1"]},"attributes":{"":""}},{"name":"flow_variable.current_try","label":"Flow Variables➛current_try","reference":"","reference_display":"","type":"integer","base_type":"integer","choices":[{"order":0.0}],"usedInstances":{"2daca31e-589d-4d0d-8a9b-f700250212c1":["current_try-0"],"90b674ce-b347-421e-8b38-023ab71ae4c1":["condition"],"4cb028df-f4e6-4b51-bef2-00f9249c482f":["condition"]},"attributes":{"sourceId":"","sourceUiUniqueId":"","sourceType":"","uiUniqueId":"6f06cb4b-50b6-4bc0-80bd-30b08e751864"}},{"name":"flow_variable.active","label":"Flow Variables➛active","reference":"","reference_display":"","type":"boolean","base_type":"boolean","column_name":"","choices":[{"order":0.0}],"usedInstances":{"46dc1923-346d-4838-a016-fdef375d560a":["condition"]},"attributes":{"sourceId":"","sourceUiUniqueId":"","sourceType":"","uiUniqueId":"9f63385e-5453-48b8-bef1-4a4ba395730a"}},{"name":"flow_variable.retry_count","label":"Flow Variables➛retry_count","reference":"","reference_display":"","type":"integer","base_type":"integer","choices":[{"order":0.0}],"usedInstances":{"90b674ce-b347-421e-8b38-023ab71ae4c1":["condition"],"4cb028df-f4e6-4b51-bef2-00f9249c482f":["condition"]},"attributes":{"sourceId":"","sourceUiUniqueId":"","sourceType":"","uiUniqueId":"be08890f-808e-4f2f-9535-832150643982"}},{"name":"flow_variable.retry_timeout","label":"Flow Variables➛retry_timeout","reference":"","reference_display":"","type":"integer","base_type":"integer","column_name":"","usedInstances":{"b31e0260-4c18-4209-8213-ce4a5eda4f92":["seconds"]},"attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper","uiType":"integer","uiUniqueId":"4c6c4c11-b930-4683-aef3-50ca3a18a3fe","sourceUiUniqueId":"","sourceType":"","sourceId":""}},{"name":"b31e0260-4c18-4209-8213-ce4a5eda4f92.duration","label":"10 - Convert seconds into duration➛duration","reference_display":"duration","type":"glide_duration","base_type":"glide_duration","usedInstances":{"371abc72-7b0f-4dd2-99e0-5711746544e7":["timer_duration"]},"attributes":{"uiTypeLabel":"Duration","element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper","uiType":"glide_duration","uiUniqueId":"4abd43e6-586c-49fd-9408-fe3cc6b65945"}},{"name":"Created_1.current.amount_brl","label":"Trigger - Record Created➛Reimbursement Request Record➛Amount (BRL)","reference":"","reference_display":"Amount (BRL)","type":"decimal","base_type":"decimal","parent_table_name":"x_2335448_reimbu_0_reimbursement_request","column_name":"amount_brl","usedInstances":{"3ef16266-bc93-493c-8e2f-73e54c5c3411":["amount_usd"]}},{"name":"flow_variable.integration_error_message","label":"Flow Variables➛integration_error_message","reference":"","reference_display":"","type":"string","base_type":"string","column_name":"","usedInstances":{"b2f2a5c3-db10-4f5e-962f-434a97e683e9":["currency_integration_error_message"]},"attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper","uiType":"string","uiUniqueId":"5a6dbdc4-51fb-42ce-b16b-3ce8ba55aaa0","sourceUiUniqueId":"","sourceType":"","sourceId":""}}]</label_cache>
+        <master_snapshot>3d2b9308c32913d0cd47bd33e401314f</master_snapshot>
+        <master_snapshot_digest/>
+        <name>Currency Integration</name>
+        <natlang/>
+        <outputs/>
+        <pre_compiled>false</pre_compiled>
+        <remote_trigger_id>522bd308c32913d0cd47bd33e40131aa</remote_trigger_id>
+        <run_as>system</run_as>
+        <run_with_roles/>
+        <sc_callable>false</sc_callable>
+        <show_draft_actions>false</show_draft_actions>
+        <show_triggered_flows>false</show_triggered_flows>
+        <status>published</status>
+        <substatus/>
+        <sys_class_name>sys_hub_flow</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-29 14:25:03</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>95441b88c3e513d0cd47bd33e4013186</sys_id>
+        <sys_mod_count>48</sys_mod_count>
+        <sys_name>Currency Integration</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="Reimbursement Management" source="x_2335448_reimbu_0">1e83feadc3919f50cd47bd33e4013149</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Reimbursement Management">1e83feadc3919f50cd47bd33e4013149</sys_scope>
+        <sys_update_name>sys_hub_flow_95441b88c3e513d0cd47bd33e4013186</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-29 14:55:10</sys_updated_on>
+        <type>flow</type>
+        <updation_source/>
+        <version>2</version>
+        <version_record>0b2b1708c32913d0cd47bd33e40131d0</version_record>
+    </sys_hub_flow>
+    <sys_translated_text action="delete_multiple" query="documentkey=95441b88c3e513d0cd47bd33e4013186"/>
+    <sys_variable_value action="delete_multiple" query="document_key=95441b88c3e513d0cd47bd33e4013186"/>
+    <sys_flow_record_trigger action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <condition table="x_2335448_reimbu_0_reimbursement_request">amount_brlISNOTEMPTY<item endquery="false" field="amount_brl" goto="false" newquery="false" operator="ISNOTEMPTY" or="false" value=""/>
+        </condition>
+        <name/>
+        <on_delete>false</on_delete>
+        <on_insert>true</on_insert>
+        <on_update>false</on_update>
+        <published_version/>
+        <run_flow_in>background</run_flow_in>
+        <run_on_extended>false</run_on_extended>
+        <run_when_setting>both</run_when_setting>
+        <run_when_user_list/>
+        <run_when_user_setting>any</run_when_user_setting>
+        <sys_class_name>sys_flow_record_trigger</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-29 14:55:10</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>522bd308c32913d0cd47bd33e40131aa</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_overrides/>
+        <sys_scope display_value="Reimbursement Management">1e83feadc3919f50cd47bd33e4013149</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-29 14:55:10</sys_updated_on>
+        <table>x_2335448_reimbu_0_reimbursement_request</table>
+        <trigger_definition/>
+    </sys_flow_record_trigger>
+    <sys_trigger_runner_mapping action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <data>{"run_flow_in":"background","run_when_user_list":[],"run_when_setting":"both","run_when_user_setting":"any","run_on_extended":"false"}</data>
+        <identifier>95441b88c3e513d0cd47bd33e4013186</identifier>
+        <identifier_type>flow</identifier_type>
+        <runner>FDTriggerRunner</runner>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-29 14:55:10</sys_created_on>
+        <sys_id>962bd308c32913d0cd47bd33e40131ab</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-29 14:55:10</sys_updated_on>
+        <trigger display_value="">522bd308c32913d0cd47bd33e40131aa</trigger>
+    </sys_trigger_runner_mapping>
+    <sys_trigger_runner_mapping action="delete_multiple" query="identifier=95441b88c3e513d0cd47bd33e4013186^sys_idNOT IN962bd308c32913d0cd47bd33e40131ab"/>
+    <sys_hub_flow_stage action="delete_multiple" query="flow=95441b88c3e513d0cd47bd33e4013186"/>
+    <sys_flow_cat_variable_model action="delete_multiple" query="id=95441b88c3e513d0cd47bd33e4013186^sys_idNOT IN9544db88c3e513d0cd47bd33e401317e"/>
+    <sys_flow_cat_variable_model action="INSERT_OR_UPDATE">
+        <id>95441b88c3e513d0cd47bd33e4013186</id>
+        <name>Currency Integration</name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-29 14:25:03</sys_created_on>
+        <sys_id>9544db88c3e513d0cd47bd33e401317e</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-29 14:25:03</sys_updated_on>
+    </sys_flow_cat_variable_model>
+    <sys_flow_cat_variable action="delete_multiple" query="flow_catalog_model=9544db88c3e513d0cd47bd33e401317e"/>
+    <sys_hub_flow_input action="delete_multiple" query="model=95441b88c3e513d0cd47bd33e4013186^sys_idNOT IN3a549f88c3e513d0cd47bd33e40131af,f6549f88c3e513d0cd47bd33e401318f"/>
+    <sys_hub_flow_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=document_id,uiTypeLabel=Document ID</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent>table_name</dependent>
+        <dependent_on_field>table_name</dependent_on_field>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>current</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="">document_id</internal_type>
+        <label>Record</label>
+        <mandatory>true</mandatory>
+        <max_length>200</max_length>
+        <model display_value="Currency Integration">95441b88c3e513d0cd47bd33e4013186</model>
+        <model_id>95441b88c3e513d0cd47bd33e4013186</model_id>
+        <model_table>sys_hub_flow</model_table>
+        <name>var__m_sys_hub_flow_input_95441b88c3e513d0cd47bd33e4013186</name>
+        <next_element/>
+        <order>100</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-29 14:25:25</sys_created_on>
+        <sys_id>3a549f88c3e513d0cd47bd33e40131af</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="Reimbursement Management">1e83feadc3919f50cd47bd33e4013149</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-29 14:55:04</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>true</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=3a549f88c3e513d0cd47bd33e40131af"/>
+    <sys_hub_flow_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,test_input_hidden=true,uiType=table_name,uiTypeLabel=Table Name</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>table_name</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="">table_name</internal_type>
+        <label>Table Name</label>
+        <mandatory>false</mandatory>
+        <max_length>200</max_length>
+        <model display_value="Currency Integration">95441b88c3e513d0cd47bd33e4013186</model>
+        <model_id>95441b88c3e513d0cd47bd33e4013186</model_id>
+        <model_table>sys_hub_flow</model_table>
+        <name>var__m_sys_hub_flow_input_95441b88c3e513d0cd47bd33e4013186</name>
+        <next_element/>
+        <order>101</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-29 14:25:25</sys_created_on>
+        <sys_id>f6549f88c3e513d0cd47bd33e401318f</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="Reimbursement Management">1e83feadc3919f50cd47bd33e4013149</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-29 14:55:04</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=f6549f88c3e513d0cd47bd33e401318f"/>
+    <sys_hub_flow_output action="delete_multiple" query="model=95441b88c3e513d0cd47bd33e4013186"/>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=95441b88c3e513d0cd47bd33e4013186"/>
+    <sys_hub_trigger_instance_v2 action="delete_multiple" query="flow=95441b88c3e513d0cd47bd33e4013186^sys_idNOT IN86b45bc8c3e513d0cd47bd33e4013104"/>
+    <sys_hub_trigger_instance_v2 action="INSERT_OR_UPDATE">
+        <comment/>
+        <display_text/>
+        <flow display_value="Currency Integration">95441b88c3e513d0cd47bd33e4013186</flow>
+        <generation_source/>
+        <name>Created</name>
+        <published_version/>
+        <remote_sys_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-29 14:27:01</sys_created_on>
+        <sys_id>86b45bc8c3e513d0cd47bd33e4013104</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-29 14:55:05</sys_updated_on>
+        <trigger_definition display_value="Created">798916a0c31322002841b63b12d3ae7c</trigger_definition>
+        <trigger_inputs>H4sIAAAAAAAA/9VYa2/iOBT9K1E+7UqMlAcU6LcZ2tFW6rQrYHY1qqrISWyw1jiM46RlR/3ve50HhDwoFNKln9rYiX3u8bnnXvPwS2fIxUy/1KfIZVjv6JRLLDhi09USw7BUww5HCzW3QNxHMhAr/VKKCHd0IoLFFC+WDEl4mSAWwmAgfCz0S7Ojx4hFeLIKb3xYCb5PlsnW1LNpeH52LNvudbsDR2C6cCPHyP4RIV5gLuHpZ4RDCZ/4NITNVn9lX46Lr2nj9WvenDJfYK5fPjx29CUSsLFUoH6VpiRE6WxRoN2lsVKF2SMeGlrY8GzTtizDsAZd072wXdPybYQNA94r81eKUdbQuCEIP0vMfeyvuaswLDDy7zlbrd+YwwGlbC7Qc0j/hdUHhnqPYIjKw+nc+tHJGEuHvXlAPXy/lDTg6UiKM50MWLTgdyl+xTUmKGIy5xpGohDWw0sFWYHIEJHJPHga5xt+pTyJLptkgYfY+glJKagbSRyqoyCUwaE4KTdhEIkE/fh6dD++cv7+PB39cT12xteT6fhmNL2+0l+SuJyfkVoxRZhhcdJwXtYC+UoxUwfIo4ULaDp66Am6lJ89SeNcqS+djfpHAfdpwkolA7x8KtzOgDz6XSlgGI1J4BV2zBMBLYIIgnEFu5nc3U+vv/05/VEV/Zv1PSpGkuj74gIhH6MGfbukoO8iQzUhyBqyiizsUno2so/Uu4bxP4k9M7y3av0JcRk6MnCQ7zsFlsAaYGEVYuBjdrXZD8bpbAbpQfkykuGr4k9jq2bA69oXEYclnPUJVTMgIXLN6C0Fj718gPydKMNNjuETmBnJycsiIrfZBuOIawHXvEgIZdNw8Fq+mZbAVmIhNws0y6iHhRn2ZEEt5HtYfPpGw5DyWSGYJizJC1UwbFVElJv1MRgeT2kO1SOJS/GczBPys038wDQJcTGxjL5yA9OwXWIafaOHiG8bhmcV/KAKsRG7LMmoFV84zBXCRMBsD02Uic/AG8UM2kvg8XZ25CQo4WTmMzoNNPNE0CwFrWSi9kEuuhZrOnxVat52hHbiTgP5MYIv/DzGfTqJPVyTsOAJ/Pl4xySBwDMBxd8vW5XaQqPwd+uNdrzSRd4/u1Fs3tB+yw7193Pzzc2hrNsqvmrNMW1iukPcxQYYpQ0e6faGQ9dDFiH9iz62zJJjbsDVIv4QTvmKGOI6NTW5Zq2847qsOMAvjwBY8c6DAR7vmplcaz0znfsY7vg0x9wBqMJhNLmVl0xyxqiP87nTekBl63iT9afygdssKLU7GQy9ntnve324Q4ELkC52kdm1emjYv7AHvZILVODtgi5r2HqXm1W4ChMgDQ7xPZ06r58U2pRyiKVUhevoap98jtL9CoVWnZCWeE4gNMWudrN5UZtgKJvJVbut6h/IeaXuA5IvML6FRPWQdwH/VIOuxYschzvFPsQ1IDu3LqWkqHj7EFq63eHuoDckdr1LkWGdS20gNoM/+65lT4HEjVKra1/2Tde4Nusb+403ZFxJPMVGZEendCpSzJOTYrVHin10d5ZnaOOV9i1gP1AVTFqTk5XCgGMnILVmTomW/QSKfc1daXKOgVsG/TjsrCkYLVabtM+u1EIY1rKWqLUyp86kTMpVoMGEJt6FlnZqXUk373E3x34f9Xp2Q1c+LN/N62C+EsXZV76DhRPX6XBn+Tts3fKatQWwkGbbOtmztJ006vr6dlzUtRXutaiPr127flmoQXGmVenxP9FmAju2IAAA</trigger_inputs>
+        <trigger_outputs/>
+        <trigger_type>record_create</trigger_type>
+        <updation_source/>
+    </sys_hub_trigger_instance_v2>
+    <sys_hub_action_instance_v2 action="delete_multiple" query="flow=95441b88c3e513d0cd47bd33e4013186^sys_idNOT IN0f66db8cc3e513d0cd47bd33e401313a,5bca97c4c32913d0cd47bd33e4013135,91a9d3c0c32913d0cd47bd33e4013188,b9e81b88c3e513d0cd47bd33e401313f,ed075fccc3e513d0cd47bd33e4013142"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Update Record">f9d01dd2c31332002841b63b12d3aea1</action_type>
+        <action_type_parent/>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>f9d01dd2c31332002841b63b12d3aea1</compiled_snapshot>
+        <display_text/>
+        <flow display_value="Currency Integration">95441b88c3e513d0cd47bd33e4013186</flow>
+        <generation_source/>
+        <order>4</order>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-29 14:34:27</sys_created_on>
+        <sys_id>0f66db8cc3e513d0cd47bd33e401313a</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_scope display_value="Reimbursement Management">1e83feadc3919f50cd47bd33e4013149</sys_scope>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2026-12-29 17:00:15</sys_updated_on>
+        <ui_id>bee0294c-2603-4dca-853e-fae0f6f11e56</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1TW2siMRj9K5JnGWYcFevboggL3RZs8aVbQib51EDm0lysrvjf95uZzOjablHowxbWJ/NdknPOnPO0J1KQMemDCKObaMjjKI57Ydgb9aNkGCdRT8QMICJdkrEUcFIDz7XA84YpVxb2+4kGZkHQKOBOa8js4YB9IU2h2G7hx7DC11IJ7JPx03OXFEzjjRY0Ge/PWpdCUiwBhaPzBtM5RrsryrPIuUsRF5VN8dZvTn2n832KHVwq4URhl8DWQiYAgSyZMtAlKcsEs7nekbHVDgtIWtxnatdOrGVma6Ip2xr5C1/uh+XcEpAZ9yK0R+oFqsvLKbPsAW/m1ulWr1xyMLUmApbMKTs5rdUD94WVeVavWJaoZjtXLs3uakVIe8HJ93AGQUBR8iyR17SWD+v8dd6AnMmsksRTVDlnqj0xa7VMnC3h7AkoqDROWVHIbEULnW9ktYxQ0mCl8BAsVf6Kbxq5ygLGS9wBqsqCGdanVXnBtCxJ/MBrcPnQJWZnJooZc6SCGtIXVyKpiXkKtFKhkoBWTiiXuZaF/YZPbcADP3S96cPehw6Do6Eqr5sT09dG5zuK3xxWmpVMqLHMOvPThWEs2nq2epuFK7evy80FrJrczCQoYd6h6XNjIUXYFmhN+8/oPPpmZ+GbbXo+LT7RMKx+/0P074YoGXxkN35zdNfJnccgbWkvjgf9/ohqkGniaOj/aFMroeEFPWnfhmh+OtaZt2PXpeUC+E1aHitbvE+nCcx57fZ0t3NXN3xQBp+Wk9FXSoin8eUj8rdgPP8GE6aDc1QJAAA=</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=0f66db8cc3e513d0cd47bd33e401313a"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Update Record">f9d01dd2c31332002841b63b12d3aea1</action_type>
+        <action_type_parent display_value="Update Record">baf174c8c3c232002841b63b12d3aee4</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>f9d01dd2c31332002841b63b12d3aea1</compiled_snapshot>
+        <display_text/>
+        <flow display_value="Currency Integration">95441b88c3e513d0cd47bd33e4013186</flow>
+        <generation_source/>
+        <order>17</order>
+        <parent_ui_id>417b4809-f321-4d83-b971-51291139a455</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-29 14:53:35</sys_created_on>
+        <sys_id>5bca97c4c32913d0cd47bd33e4013135</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_scope display_value="Reimbursement Management">1e83feadc3919f50cd47bd33e4013149</sys_scope>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2026-12-29 17:00:15</sys_updated_on>
+        <ui_id>b2f2a5c3-db10-4f5e-962f-434a97e683e9</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+VVXU/bMBT9K5WfqyhpWgR9m6iQJjGQysQLY5Zj37aWnA/8Ueii/vfdxE4aQcdA4mFofarvh33O8T3xXU2kIHMyBREnZ8kJT5M0ncTx5HSaZCdplkxEygASMiYFywErNfBSC1xvmXJNoK7PNTALgiYRd1pDYfd7zAtpKsV2t6EMI3wjlcA8md/dj0nFNO5oQZN5/Sz1VkiKZaCwdNlheo7R7qpmLUrucsRFZRe8DJ2LkBl9XWAGmxo4STwm8GShEIBAVkwZGJOcFYLZUu/I3GqHASQtrgu16ys2srCeaM6ejPyFJ0/jpm4FyIwHEfolDQL58GrBLLvBnbl1uterlByM10TAijllz4cxX3BdWVkWvsWyTHXdpXJ5ceUVIf0Gg/twBkFA1fBskHtaq5tN+bjsQF7IopUkUFQlZ6pfMWu1zJxt4NQEFLQa56yqZLGmlS63sm1GKHm0VriIVqp8xDONXBcR4w3uCFVl0QXGF234lmnZkPiG22DzfkzMzpwrZsyBCmpIH1yDxBMLFGirQisBbSehaeZaVvYLHrWFAHw/DkOfzV6bMH52GKjBnofBf6KTNJ1Np6dUg8wzR+PwRxuvhIYHB8a+9MJyWDZa9mXvM8gb4HcG+d6OxXE6wSMvYpfD3tGVTwSHzD7MIaefySGBxqe3yN+MEU9e/fQOJqn1ghmYwr8AfEfxqmGtWYOfGsusMz9cHKdiGAetS/3zaEubojkYw9bgO+u6lWYb2Ed/LD/2/PwzuN7n8TfcROfxCwlKmCNX0xkcchTEAvVX9czkITm6Dcn+Kfwwpycncfv7RH7/b17E+99sifo/CAoAAA==</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=5bca97c4c32913d0cd47bd33e4013135"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Update Record">f9d01dd2c31332002841b63b12d3aea1</action_type>
+        <action_type_parent display_value="Update Record">baf174c8c3c232002841b63b12d3aee4</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>f9d01dd2c31332002841b63b12d3aea1</compiled_snapshot>
+        <display_text/>
+        <flow display_value="Currency Integration">95441b88c3e513d0cd47bd33e4013186</flow>
+        <generation_source/>
+        <order>14</order>
+        <parent_ui_id>2dfaafd0-6638-49d6-a4a7-770e716be211</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-29 14:48:32</sys_created_on>
+        <sys_id>91a9d3c0c32913d0cd47bd33e4013188</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_scope display_value="Reimbursement Management">1e83feadc3919f50cd47bd33e4013149</sys_scope>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2026-12-29 17:00:15</sys_updated_on>
+        <ui_id>3ef16266-bc93-493c-8e2f-73e54c5c3411</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+VWW08bRxT+K6N9AuouaxsQMU8UilopDZKJeImT0ezOWXuq2Uvm4tix/N975rJrBwglUqQK1S/2nOt3Lt+MP2wSwZNJcgI8G74ZnhXj4Xg8yrLR+ckwPxvnwxEfM4BhMkhqVgFaKigaxfG8ZNI6wWZzpYAZ4HSYFlYpqM12i3oudCvZ+j6aoaRYCMlRn0w+fBwkLVMY0YBKJpsHqpdCkiwHiabTDtNDjGbdujNvClshLio64dvoeR015M9r1KCTgzPMBgmsDNQcEEjJpIZBUrGaM9OodTIxyqIAi+a3tVz3FgtRm1BoxVZafMXMJ5mzKwErK2IT+iONDQri8poZdoeRC2NV369GFKBDTziUzEpztS8LBretEU0dXAzLZefdSFvV70JHkj7A3jysRhDQujod8lBWebdovkw7kDei9i2JJcqmYLI/MWOUyK1xcDYJSPA9rljbinpOW9UshXdGKFU6l3hIS9l8wZxazOuUFQ53il1l6Q3Kr734ninhivgLw6DzdpDotb6STOtdKdhD+tk6JKGwWAL1XfAtoH4TnHOhRGsuMdUSIvDtIC59fvrchhVvdgu1F3O3+Cs6Go9PT07OqQJR5ZZm8YfSoRMKPlvQ5jEXpvtmZNqb/RhBXgC/I8h7vxZPlxM58kj2dt+XvAuKyJDTn8aQ89fEkFjGq6fIvxEjGz179e5tkueC3iMFqxqLaazmM5tlY17yX0Mm4J/C61CsKa4BzBVztVFtmLE6GH8jtwVOUT/tBEo1ilaoZ3MIvo9Z9l9C+TEmv6DfHZNvBEiunxhAR2OosAcGaBjIAypHJbmPyv7B+2l8Hp5l/vOKWP0/ePdCiUHmMO+o4U7P2SbHR7P66OjSM4A4uMeXHj9x+InVWDIxCyAlp17S5H9DYVJy5wOQympDFOBwa8KIX8qUuIi3bvVIbascv4QmTVlqMCRfk1+GRNTkd8cr8gfuoHQp7iB0zYNZMiH9q9T4FdAkrhSxLQJrFUJ1PrMknSWElUi8Dp5zhxVDGsAE0SiiF40yOIGCBO52himOeD4H1f2lTb2hG6GvC7NeuFixsj6KEx7Pahc59Pg3JbvIeAtowA4yc/C9JHEuuZKHFyEKrIoFq+cwdbT9fiB6RmmpAPorirWCxkXrQlC8scDFjaAPdgiPvslzmJrmRqyAH4wOL3DRNFsC7/mz3W4//gOCDo5WNwwAAA==</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=91a9d3c0c32913d0cd47bd33e4013188"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Convert seconds into duration">3b9813c0c32913d0cd47bd33e40131d6</action_type>
+        <action_type_parent display_value="Convert seconds into duration">bc881f80c32913d0cd47bd33e4013132</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>3b9813c0c32913d0cd47bd33e40131d6</compiled_snapshot>
+        <display_text/>
+        <flow display_value="Currency Integration">95441b88c3e513d0cd47bd33e4013186</flow>
+        <generation_source/>
+        <order>10</order>
+        <parent_ui_id>4cb028df-f4e6-4b51-bef2-00f9249c482f</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-29 14:45:17</sys_created_on>
+        <sys_id>b9e81b88c3e513d0cd47bd33e401313f</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_scope display_value="Reimbursement Management">1e83feadc3919f50cd47bd33e4013149</sys_scope>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2026-12-29 17:00:15</sys_updated_on>
+        <ui_id>b31e0260-4c18-4209-8213-ce4a5eda4f92</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/41Sy27bMBD8F55lwaoEy/KtSBAgQNsATZtLEAgrcmUToEiFDyeq4X/v0mLVNLn0uLOvmdl9PDEp2I7VdbMtSr7m5aemKMWai6ruRFlitS7KQnQsYxoGpEqH3GjhCDiCChE5nXplXtojWAmdwtyit1Pr5YAm+POZKoV0o4LpITUQwg9SCYua7R6fMjaCpeEeLdud3qX+l52CDtU/9D7w9dMYAak97mnVDHxJfbcLaqyIRIqM4atHLZAY9KAcZmwALcAbO7Gdt4EAiyDutJqWigNNnxUO8OrkL1pYrWNdjySJJ/VL2CZnZri/Bg/3NJn7YBejjOToZjME9hCUv3qLzQV3o5dGzy0+XiF1GxUG/W12gi0D3hwiOCKBY9QZmScZ/f3BvHz/w/JG6oslKakMB7VE4L2VXfCRz4kF+eO9yzP00WdUONDOdoBxlHrfjtYc5WUP0R7yvaIgv3yWQCf3OgceNeZ0AchvCL++wA/p7b7SmLTvp5bPAW/j52x7XkBdNquGC1hVWItVU9TFqttsSl421bbbIDtnzE3uSoFzf62iG7XPIQqdjUsWtbPLsYVbOfrPROqIyY3z02+RmvBIUAMAAA==</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=b9e81b88c3e513d0cd47bd33e401313f"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Freecurrency API Action">22c35b48c3e513d0cd47bd33e4013190</action_type>
+        <action_type_parent/>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>22c35b48c3e513d0cd47bd33e4013190</compiled_snapshot>
+        <display_text/>
+        <flow display_value="Currency Integration">95441b88c3e513d0cd47bd33e4013186</flow>
+        <generation_source/>
+        <order>6</order>
+        <parent_ui_id>90b674ce-b347-421e-8b38-023ab71ae4c1</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-29 14:37:05</sys_created_on>
+        <sys_id>ed075fccc3e513d0cd47bd33e4013142</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_scope display_value="Reimbursement Management">1e83feadc3919f50cd47bd33e4013149</sys_scope>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2026-12-29 17:00:15</sys_updated_on>
+        <ui_id>fa44b7bd-9b49-41c2-acac-2f5c17d4c7d0</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/4uOBQApu0wNAgAAAA==</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=ed075fccc3e513d0cd47bd33e4013142"/>
+    <sys_hub_sub_flow_instance_v2 action="delete_multiple" query="flow=95441b88c3e513d0cd47bd33e4013186"/>
+    <sys_hub_flow_logic_instance_v2 action="delete_multiple" query="flow=95441b88c3e513d0cd47bd33e4013186^sys_idNOT IN07b693ccc3e513d0cd47bd33e4013113,15569f88c3e513d0cd47bd33e40131db,2626138cc3e513d0cd47bd33e40131e8,35275fccc3e513d0cd47bd33e4013197,5675db0cc3e513d0cd47bd33e40131ee,6d19d780c32913d0cd47bd33e401313a,738a1f84c32913d0cd47bd33e4013141,7d679700c32913d0cd47bd33e40131ea,9b49d3c0c32913d0cd47bd33e401313e,bc691b04c32913d0cd47bd33e4013194,d7081f40c32913d0cd47bd33e40131b1"/>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">8fb693ccc3e513d0cd47bd33e4013112</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="Currency Integration">95441b88c3e513d0cd47bd33e4013186</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="Do the following until">eaeb040687210300e6c2c88fc0e3ec89</logic_definition>
+        <order>5</order>
+        <outputs_assigned/>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-29 14:35:49</sys_created_on>
+        <sys_id>07b693ccc3e513d0cd47bd33e4013113</sys_id>
+        <sys_mod_count>14</sys_mod_count>
+        <sys_scope display_value="Reimbursement Management">1e83feadc3919f50cd47bd33e4013149</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-29 14:55:05</sys_updated_on>
+        <ui_id>90b674ce-b347-421e-8b38-023ab71ae4c1</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1VXWvbMBT9K0HPxjjx0pS8lY1CYVugLX3ZOqFI14mYLHn6SOIF//dd+SMpScu2UtjL8hQd3Y9z7znCe2KCr4J39+bKObnSZP7lMSFSRwz/74lmJZA54UYL6aXRJCEbpkLE9vtCmS3dMCvZUkEqtYeVZTGKusA5OFcE1TRfQ5blwtsA3xa3p0k8WAvaU2/rIfI0xAJeUm6C9k2D/YV0lWL1wz+mwddSCUzqVlYxi5vyYMl8f3Ll6wqoYktQyPbOW6lXmC4FnsRsnF8W2btZnuXjPMsuxhM+meUF/i7Y7JJj3JD4/okCz4gSmyDkhvLGishlkmUJgZ0HLQAbFkw5SEjJtGDe2JrM4z4SYoGJhVb1IWKNW8RyJMbunPwJbaksRhaAk3Hobg9H2qvSwXxtJIdF1ZJrER932F8aFUr9uZsh6gkFC8oPeiISHNaDKpKONHpOxd3abG+HhtdStxP2l8pwpg4n5nEPy+DBRTlAQRnFLVlV4XZoZc1GtsnIpUxXCg9pK7aA+AhSxiPxFHfE0mvEP7TwQ++ET1gGk1FCRx23shpma5uTpt0K/REin26+fhLaLQMDurQrbLOBnnSTnD822gLHF3dztPboaO2RsSMcGMrKuxHsOEDU+uyd/F3yW7h7KdiEL19y9zR7zt2jjy1y7vFhFy8Yffw7o/fIHzl9Ov1v9KPRX2vox2jcrpLrvCKAS4cN7yN2M3xk4kWN6kr+FNoa+z1SPWLNLzZZx5WuBgAA</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">9d569f88c3e513d0cd47bd33e40131da</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="Currency Integration">95441b88c3e513d0cd47bd33e4013186</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="End">d176605ea76103004f27b0d2187901c7</logic_definition>
+        <order>3</order>
+        <outputs_assigned/>
+        <parent_ui_id>46dc1923-346d-4838-a016-fdef375d560a</parent_ui_id>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-29 14:34:04</sys_created_on>
+        <sys_id>15569f88c3e513d0cd47bd33e40131db</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_scope display_value="Reimbursement Management">1e83feadc3919f50cd47bd33e4013149</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-29 14:55:05</sys_updated_on>
+        <ui_id>91a681e6-77e1-47da-b0d5-93204299c721</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/6tWyi8tKSgtKQ7JdywuzkzPU7KKjtVRyswDiUHYZYlFmYlJOalQbkpqcmZxZn5eCEjME0ldSmVeYm5mMrJQeX5RdlpOfjlCrBYAD1ouqHEAAAA=</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">ae26138cc3e513d0cd47bd33e40131e7</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="Currency Integration">95441b88c3e513d0cd47bd33e4013186</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="If">af4e1945c3e232002841b63b12d3ae3e</logic_definition>
+        <order>2</order>
+        <outputs_assigned/>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-29 14:33:19</sys_created_on>
+        <sys_id>2626138cc3e513d0cd47bd33e40131e8</sys_id>
+        <sys_mod_count>4</sys_mod_count>
+        <sys_scope display_value="Reimbursement Management">1e83feadc3919f50cd47bd33e4013149</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-29 14:55:05</sys_updated_on>
+        <ui_id>46dc1923-346d-4838-a016-fdef375d560a</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1UXWvbMBT9K0XPJthxHda8lY1CYVthLX3ZirmWrhMxWfIkOWlm8t93JdtpWFL2wR73Jp37oXPuPahnpvNt592DuXZOrjRbfn5KmNQBo3PPNDTIlowbLaSXRrOEbUB1Aev7WpltuQEroVI4A+7lBvf7L12a5qIG5ZCyhXStgt3jHxXxtVTC4kinBUssPFq27H8K+V2LpYIKFfW+91bqFZVLQbcrKOoiSwuezxf5PE3nby6zapFX2VzkgJcLypsK3x6pOyM4PEKQm9obKwKXeZowfPaoBdJ7kXrCGtACvLE7tvS2I8AiiDutdoeMtdSeurGQ++zkdwyd0jRk1kjCOA7Rw7UcRzjAfG0kx7s2couID4Mcg0Z1jf44SAjDxxo65afhE9I56odtIB1ojJzq+7XZfpoevJE6ChyDynBQhxt4GkPVeXRhG6iwoUZlA21LwylbazYyFhOXZrZSdJnFjQsM/or7NnpGM4LZDeHvIvw42uEDtaFi2qArHbeynbQNxtjHqZTfusBn0DcqKYdhUMJQdh1tNZLeJ6c+LiPwYuZb7XFlIYQuBEZXgqe9nhj49cR/Ydo6hTq74tl500J+zrQX7yNyat1J4yv+zX7h3xH5LQMXxX//Hvs30KzASV7Gv5Tahd/grw38FIw6POEGDwnk0hGTh4DdTv91COxo65IfQ1tjvwYNL9j+B8Q4Xsj5BQAA</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">bd275fccc3e513d0cd47bd33e4013196</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="Currency Integration">95441b88c3e513d0cd47bd33e4013186</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="If">af4e1945c3e232002841b63b12d3ae3e</logic_definition>
+        <order>7</order>
+        <outputs_assigned/>
+        <parent_ui_id>90b674ce-b347-421e-8b38-023ab71ae4c1</parent_ui_id>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-29 14:37:38</sys_created_on>
+        <sys_id>35275fccc3e513d0cd47bd33e4013197</sys_id>
+        <sys_mod_count>5</sys_mod_count>
+        <sys_scope display_value="Reimbursement Management">1e83feadc3919f50cd47bd33e4013149</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-29 14:55:06</sys_updated_on>
+        <ui_id>3df5172a-142e-4f6d-8f43-bc6d67f1e662</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1U224TMRD9leLnZLW3NCRvFahSJaASrfoClTVrzyYWjr3Y3qYhyr8z3kta0SAQ6iNv6+O5nDNz1ntm29C0wd/aC+/VyrDll/sJUyZi9L1nBjbIlkxYI1VQ1rAJewDdRmy/r6Esq3klp4uqXEzLTORTECCmeT0T2VyWYi7ThHMQMZP7AKH1nCfCSjwc3nxt07SQKVWUyjcadnevXlislZYOB1kNOFIT0LHl/persGuQa6hQU/+b4JRZUbqSdFrArJ5l6UwU+XmRp2n+tsyq86LKclkAlucUNya+ezalE4OLTQjyY3nrZOSSpxOGjwGNROpXg/Y4YRswEoJ1O7YMriXAIchro3fHiLUygaqxGPvo1Q+MldI0RtZIwgT2t8cjH8bcw2JtlcDrpuPWIQEqPeQIq9uN+dRLiAvCGlodxgUR0nqqh00kHWkMnOqbtd1+HhteKtMJHC61FaCPJwg0hqoN6OM2UOOGCvENNA0NhzfOPqgumbhskpWmQ1Jru6Wm0adJv/qEZgTJJeHvO/gOnIoqPlIZSqYNeu6FU82orWvODt1U+Pc28un1DUp4PwwK6NMuqM0DDqQPk5f/A++Ap5/iygRcOYhXZzUo3Tp8afDTQa9h1jqFOluI7LRZoThl1rMPHfLSsqO23/g2+4NvB+SvjDub/fftc99GmhV4JXj3FlO5+Ar8s3Hvo0H7Fr73kEShPDG5jdjV+N7Hix1tXYnn0Na6b1HDE3b4CQt8c2I5BgAA</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">9675db0cc3e513d0cd47bd33e40131ed</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="Currency Integration">95441b88c3e513d0cd47bd33e4013186</flow>
+        <flow_variables_assigned>active,integration_successful,retry_timeout,retry_count,current_try</flow_variables_assigned>
+        <generation_source/>
+        <logic_definition display_value="Set Flow Variables">4f787d1e0f9b0010ecf0cc52ff767ea0</logic_definition>
+        <order>1</order>
+        <outputs_assigned/>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-29 14:30:18</sys_created_on>
+        <sys_id>5675db0cc3e513d0cd47bd33e40131ee</sys_id>
+        <sys_mod_count>5</sys_mod_count>
+        <sys_scope display_value="Reimbursement Management">1e83feadc3919f50cd47bd33e4013149</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-29 14:55:05</sys_updated_on>
+        <ui_id>ecf204ca-fbf5-4656-ac16-6e14634a34d9</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1a31PjNhD+VzR+aik2dmQnDvfEzJUpDy03hd5Lc+OR5FWi1rF9sgSkDP97V7YTAlwoZTiOm/ET9urHfrv7+ZOyw7VXWVNb05xXR02j5qV3+OenfU+VzobP117JluAdekwYdQHevnfBCusMIT7nqqkLtvq4ZRILVeQa+n1qpnG5Ae0dXt8bMqsasoJxKHDlubZwcMyKxnlQOVqoTJKch0JQSCKahyKPJzynFOIwohHjOG+9eAPtPlTnAt95VRXASjRUOndQRvseXBkoc0BP0nnd95aszJmp9Gpj0cDy07K4NSxUaXA7z02+atQ/uDcduXkSMCoB3djmNeuz05nFolICTmujqtKF5+AxXvSLRFXYZflbh98lFiSzhVknVvaZ6c3vH6bdNugPaheTA9kjlmeL6vL3NaBjVbbh94NFJVixeWPGaMWtgcaVCgpY4kbZktW1KudZrasL1S5GqMtgXuBLIIvqEp061gQu51UZYApZcIz29635I9PKBfkrboOLEaY6v18Tq/4o1WcLJ67qUzmmNE3AT+KE+nHKU5+DjPyYxZzRaTKhIfNu2iRnn62D32WrDzxrc+smNEKr2hx1TDg0SK+1zYXXMwSfHpvnHezNyr29IyGgaYiL6uCoDZO4MIltMDPELIDIPGstFf8LhAnIWbsBWdrGEA3G6pIw0n43AXE7njoaktIuOf5RDamkbMAQviI/RUSV5GetK01+QUYWzsUZdMltwVwwVbiUkqqlUkN6lhFbI7BaI1S3ZuYFM48wiZ/eGp5bDldsWRdwiGg0aRaVNlgoQWY2DGm+nhggE+Zz0IGwGoljgnaiq3QbF3p95/bqI9vs4owHs7I3z5tgDuaDrrDwZvXDzLvKRpQmcZxmGtSS2ywMpAbofIhV1tVk5v34zru5udnfCA9+dDDXzLnNGtvWQtrirQgRn24J0U6o/xXKLqGig1C9UaGiEQjJ84nP2RTlKQpRqEYUfBpHY8GnYcoS/gyhamPcIj9+THqVGbUEPKa3OP+Q8s9m/IkjZRtzR3eeJFO6i+7JZIvu98HtwNyTW2389OSOX4zc4yQMw2fy+3/R+zvk723a7/A3FmMRiyjyORbbj8cp9RlI6iehYJRFKaMSXuCgvcuF4bx9Q+ftndI8PHa7YVHZ8nV0Z/K47sAD3VlD+yLeXZqTDJrz7TSHQ5im01D6aZiCH8uR9KcJTfyUjqIkHMd0mo5eTHM6JgyK8+YUpy3MQ73pkWQ45Wvd7e8pjuSPXexFvqU4d8F9EfEuxRkPivPtFGcsQ7yNxxyvNXzsx1yEqD0892nIUYImSZSO42ff0j85mnaAuk7ZU/tWQ0dt+KE6dNSG8/bVO2pP7WcNnbeh8/ZmBe1rd96e2gUbOnTD3XXo0A3n9+t36J7aLxs6eYM2DZ28QZleq5P31K7a0PEblOl77fjlIFSDQM8dqpP1f8m5gRWSRIlt02Wl/3Yh3tpu/gV9nHRgbycAAA==</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">d92b5308c32913d0cd47bd33e4013173</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="Currency Integration">95441b88c3e513d0cd47bd33e4013186</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="Wait for a duration of time">fdb2541473031300b61e66476bf6a70e</logic_definition>
+        <order>11</order>
+        <outputs_assigned/>
+        <parent_ui_id>4cb028df-f4e6-4b51-bef2-00f9249c482f</parent_ui_id>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-29 14:46:05</sys_created_on>
+        <sys_id>6d19d780c32913d0cd47bd33e401313a</sys_id>
+        <sys_mod_count>4</sys_mod_count>
+        <sys_scope display_value="Reimbursement Management">1e83feadc3919f50cd47bd33e4013149</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-29 14:55:06</sys_updated_on>
+        <ui_id>371abc72-7b0f-4dd2-99e0-5711746544e7</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1YS2/bOBD+K4bOjlfUy49b0bRAD90uGiOXohAoamQTpSUtRSX1Gv7vS0rUI7ZkK4nT9ynhDDnzDeebEcc7I8lFmotsmbzKMrqKjcWnz2ODxkom/98ZNDQWhjOf2u4MOVPbtJFtmoGHwPOcqRdEHp7OXGNsxHgDcmeYcyxoEvtim4IU32GWKzl8TRklVPjVBqkLaZYyvL3VW97oLaPWFrKmLOSgYaWYSy8CuLHYHaiUO5/hAJi09HqdUKK8DwVfHbzWnkfLEn1PUMWfhUSg3SQ8VJiQaY5loALiEKTjCLMMxsYGxyEWCd/WEg44/BCzRrCmsZD2DLX5a0b/k8YdU+2LQAZIoNTVS19fXCkuUZTJquLouspTmdABmPtxY+MjMKm+gy4bXOs6bKC2jX+AE4gFXnVaSWtthx1rL7MaQoRzJl5fLkR0gRCtC4VoqxDL9H1IC9XCsBW9cMB0zknC8k38d0lDo76Q21NVVW65Pl9ceSZRQaroqvinyRjdrJP7jxXX3tK4wKqVLCGY1SssBKdBLlRqdgYw2EhD/ganKY1XfsqTO1oclmFsJismF5OIJffSqWo1E0wUkImsDjx5K+XXhfgWc6ou4L00Iw/vC+L7/+bKb3kFGrFfXJjakBFOU/GKqHxpcCpFRfUHEQo95KFganuWrH7bIR4Bbw6AEJ5bZlPlrVwJugHuF13Ql/BArVtZPe5dT25V19L6X8vS/FC8HdQrAI8KwCMFeKQRDw5Nt7QiSYXc14oX6G2Frcc0t7o6HlUcPwvDZeIzv6Swjq1w/mzmz0zbts05ce1pzaQwBIiiaYAsQA09Sk40JHkZqr+LBazKeAfCOyb6Scyaw7T284e7Pyt3IUKOS/rebMERDzo+vbtdYCMwLc+8cgiaXTmWOb+aWci+IuBgF0LsRHNrUp3c74+pbo5ugCRxmD29vTe4hsbVcbQv1IdN+/id8h3fo39o/xTahwQ7yHR76GF5h1w4eqT6iYSnstsqBByJAvIBuSvxJUasAbirg8vipcIPX96jFvDhIfYMYvYPM4hVl3yYi66BK4Ao4e1vby2oZ5fTI9EZZ+hRzqxnDyc17zoHkkp7UO+C5z9iuVcIydY/NSC2tmlqNqQ71xse/shwplGgyHLD3oKb2uer6BuPNQMA93WI43FmQEzn5hnnF/g2PrNWuj9h49+mhqLAdeVrrIeSnnXIt4ysIczZC1VMncGqYgbAaz0VZaJGYg2jKGEyA2rVgtsXhr5f3nKty8O9YHnY1sPyIJu4DaKrVG4a9e/wnHzqs/GzYmJpKSspFQKhmXS4VLJ31a/4SrGVJKCkLbpP+BcFtZHt/wcuXqIJDxgAAA==</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">252b5308c32913d0cd47bd33e4013188</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="Currency Integration">95441b88c3e513d0cd47bd33e4013186</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="If">af4e1945c3e232002841b63b12d3ae3e</logic_definition>
+        <order>16</order>
+        <outputs_assigned/>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-29 14:52:32</sys_created_on>
+        <sys_id>738a1f84c32913d0cd47bd33e4013141</sys_id>
+        <sys_mod_count>5</sys_mod_count>
+        <sys_scope display_value="Reimbursement Management">1e83feadc3919f50cd47bd33e4013149</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-29 14:55:06</sys_updated_on>
+        <ui_id>417b4809-f321-4d83-b971-51291139a455</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1VTW/bMAz9K4HOhuGPJlhzKzYUKLCtwFr0shUGLdGJMFnyJDlpFuS/j/JHEqwplhY97mY9iuR71CO8Zab1TevdvblyTi40m39/jJjUAaPvLZOCzVmVQJVe8pTn2SzPkiT7cJGWs7xMM5EDQs4ipqFGusmNFtJLo4sOiNgKVBsCN9rjwkIITSqQCsUEKo92AkpNwHusG+oYMSFdo2Dz8Mo0vpRKWBz4N2CpO11j8+1fIb9psFBQoqLqd95KvaD0c1WOiR9HmZPPHfKy/tCPcDd2MlYEWmkSMXzyqAVS6wqUw4jVoAV4Yzd7xCKIW60OwFJqT+VYuPzk5G+qnU2n4WKFpJFjH9wfi2GePcyXRnK8bQLBHvFQqiGHG9XW+muvI7wEVtAqP74EIa2jetgE0oHFQKm6W5r1t7HhtdSdwCGoDAe1P9GDWVm2Hl14GFRYU6Gihqah4RSNNSvZJROXOl4oOsSVMmtqGrwZAw/EY5oRxNeEf+rgB7AyqPhCZSi5p1mCk7zofEzlvCUJu24sxa82EOoFDlKKfhp0wXErG39FfVY4sN5FwxJcwrSapsn0tD0uZidMcOT/7bZTshrIxvJg7MK1nKNzVat2ux9tkuSi6/x8G95W5D124wzxz3bj9EBeWIjsHwsRnvDMfUiS5P9CHC+EdEVv7EFbb4y37sNjMHXfwfW+EcilIyL3AbsZ/x0hsCEDSH4MrY39GSQcsN0fpT6ux4UGAAA=</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">f5679700c32913d0cd47bd33e40131ea</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="Currency Integration">95441b88c3e513d0cd47bd33e4013186</flow>
+        <flow_variables_assigned>current_try,integration_error_message</flow_variables_assigned>
+        <generation_source/>
+        <logic_definition display_value="Set Flow Variables">4f787d1e0f9b0010ecf0cc52ff767ea0</logic_definition>
+        <order>8</order>
+        <outputs_assigned/>
+        <parent_ui_id>3df5172a-142e-4f6d-8f43-bc6d67f1e662</parent_ui_id>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-29 14:38:45</sys_created_on>
+        <sys_id>7d679700c32913d0cd47bd33e40131ea</sys_id>
+        <sys_mod_count>4</sys_mod_count>
+        <sys_scope display_value="Reimbursement Management">1e83feadc3919f50cd47bd33e4013149</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-29 14:55:06</sys_updated_on>
+        <ui_id>2daca31e-589d-4d0d-8a9b-f700250212c1</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1Xy27bMBD8F51Ng7Io+XELUATIoQ3QpLkUgbB8yCFKUQpJJXEN/3uXluQ8EARBULSH+GYOubuzQ44W3iZNF9ou+MvmxHu9tsnq5/Uk0TZi+HubWKhVskpE55yyoQxuk0ySOzBdRLfbSiIE1leNq1eQUbmsckpkOhOEAV+QxWyZE6BVkS4XbDljs90O46X2rYHN1ZAGEXGjjcQKff0WHJYNyiWr7YutsGlVaYArg4FnNqg1nkLGEpcVz3PJqRCZytNMUiHZnMssU4ymWSoknhsjn/fzapOxEoL6UKNxMjIqJol6CMpKhTUrMF5NkhqshNBg3Ig4BfLcmkfgBhP1vdbw4PVvzF3klNJ4tFJYVwxSHJblINOoUKOFOm+DbmyPBOBmlK8xXW2/9W1EgVUFnQlPBO485lNtpB15DKSqi5vm/vtY8FTbfYfDpmkEmMMKQnCad0H5eCnKqDpKVUPbarsuW9fc6X0wcqmna4OLaWWaeywa39UURCQ+RZVgeor4lz18BU7HLr5imr3Gnb58KXunf1h926mzeMVFRQvBGSc55QVhXFCyoFySjHK6UPM8XRQs2e1FLG+7SL+XY2i87LXDA1443YYTZHWnhh53k8Nz31d3ECmXyrnGlbXyHtbq+eMHxji+MLLkbElYKmYEBAgyq3KRziUTc0mnZdm3XvoAofNlOR1SveaEv5LzY166wOu169FKPHvLSpw9sdJbWr1DzsFmfiw/uCw9uuwfuOyg+jOT5VBILgUjeVpxwmZCEZ4WnGRCLTjkOQDQD5vsOjqo59NPmPd+uo+T6DiJPtEkeu9n+DixjhPrE7nx/0wsqYT2yPMykjob/x3FjQ0+GC2eQveN+xU7fMR2fwChsBNpZw0AAA==</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">ed2b5308c32913d0cd47bd33e4013182</block>
+        <comment/>
+        <connected_to>3df5172a-142e-4f6d-8f43-bc6d67f1e662</connected_to>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="Currency Integration">95441b88c3e513d0cd47bd33e4013186</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="Else">1f781bf3c32232002841b63b12d3aee6</logic_definition>
+        <order>12</order>
+        <outputs_assigned/>
+        <parent_ui_id>90b674ce-b347-421e-8b38-023ab71ae4c1</parent_ui_id>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-29 14:47:02</sys_created_on>
+        <sys_id>9b49d3c0c32913d0cd47bd33e401313e</sys_id>
+        <sys_mod_count>5</sys_mod_count>
+        <sys_scope display_value="Reimbursement Management">1e83feadc3919f50cd47bd33e4013149</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-29 14:55:06</sys_updated_on>
+        <ui_id>2dfaafd0-6638-49d6-a4a7-770e716be211</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/6tWyi8tKSgtKQ7JdywuzkzPU7KKjtVRyswDiUHYZYlFmYlJOalQbkpqcmZxZn5eCEjME0ldSmVeYm5mMrJQeX5RdlpOfjlCrBYAD1ouqHEAAAA=</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">a12b5308c32913d0cd47bd33e4013185</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="Currency Integration">95441b88c3e513d0cd47bd33e4013186</flow>
+        <flow_variables_assigned>integration_successful,integration_error_message</flow_variables_assigned>
+        <generation_source/>
+        <logic_definition display_value="Set Flow Variables">4f787d1e0f9b0010ecf0cc52ff767ea0</logic_definition>
+        <order>13</order>
+        <outputs_assigned/>
+        <parent_ui_id>2dfaafd0-6638-49d6-a4a7-770e716be211</parent_ui_id>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-29 14:47:24</sys_created_on>
+        <sys_id>bc691b04c32913d0cd47bd33e4013194</sys_id>
+        <sys_mod_count>6</sys_mod_count>
+        <sys_scope display_value="Reimbursement Management">1e83feadc3919f50cd47bd33e4013149</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-29 14:55:06</sys_updated_on>
+        <ui_id>1aec1446-1131-4e6a-9b88-93499b7809ed</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/7WRMQvCQAyF/0vmLq5uHd3FRaScd2kNXu9KctdSiv/dHCgWBxHBKY+XxxceWSDmNOQk+1iLUBdgezxVQKF4qhcgB1uACoLpURWFhB2bRDE0kq1FkTZ73Y/G5xJIrKMCeyHvGB88sUxDqm2iUTOt8YK36iMbmSM3veJNhyv8V+hTyTOZs8ffSmxUO5LBm/mwsv5Y6u3atzUdWhJF70vX3fNrZTHrfbJra4p8bX2cXt7tDnw3txn/AQAA</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">53081f40c32913d0cd47bd33e40131b1</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="Currency Integration">95441b88c3e513d0cd47bd33e4013186</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="If">af4e1945c3e232002841b63b12d3ae3e</logic_definition>
+        <order>9</order>
+        <outputs_assigned/>
+        <parent_ui_id>3df5172a-142e-4f6d-8f43-bc6d67f1e662</parent_ui_id>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-29 14:41:35</sys_created_on>
+        <sys_id>d7081f40c32913d0cd47bd33e40131b1</sys_id>
+        <sys_mod_count>6</sys_mod_count>
+        <sys_scope display_value="Reimbursement Management">1e83feadc3919f50cd47bd33e4013149</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-29 14:55:06</sys_updated_on>
+        <ui_id>4cb028df-f4e6-4b51-bef2-00f9249c482f</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1U22rbQBD9lbDPRkhWbBq/mZRAoW2gCXlpwzJajeylq111L3ZUo3/vrC5OcFxaSh77pjlzOzNztAdmgm+Cd/dm7ZzcaLb6+jhjUkeMvg9MQ41sxYTRpfTSaDZjO1AhYodDpcye78BKKBQmIliL2nNv2677FtI0F6chFsnJhQnadx2VKqVrFLQPb1dRbKUqKWkYpAFL/D1atjqcuHzbIFdQoKLGd95KvaF0WZJ1BYtqkaULkc+X+TxN5+8us2KZF9m8zAEvlxQ3JV6/2MuZVcUmBLmpvLFl5DJPZwyfPOoSqV8FyuGM1aBL8Ma2bOVtIMAilLdatceIrdSeqrEY++TkT4yV0jRGVkiDCRy8R5OP+x1gsTVS4G3Tc+sRH1c4Oo0Ktf48jBAvgxUE5afLEBIc1cMmko40Rk7V3dbsv0wNb6TuBxydyghQRws8raEIHl28Biqs421raBpaDm+s2ck+mbjUyUaRkfS3LjEqMwERiSe0I0huCH/fww+jED5RGUqmCzruhJXNNFvfnHX9VviPEPkM842T8GEZFDCkranNDkfS3ez1H8B74Pk3WHuPdePdhcUapB4OfSLsszFvIdUqhSq7Etl5qUJ+TqoXH3vktWCnyX6j2uwPqh2Rv5LtYvFftS9VG2kW4KTg/dtL5eIb8M+yfYzyHFq4QUMlCumIyX3EPkzve3S0dHUpXkJ7Y7/HGZ6x7hf/hxXoKQYAAA==</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_pill_compound action="delete_multiple" query="attached_to=95441b88c3e513d0cd47bd33e4013186^sys_idNOT IN16f79b40c32913d0cd47bd33e4013145,56f79b40c32913d0cd47bd33e4013144"/>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>95441b88c3e513d0cd47bd33e4013186</attached_to>
+        <extra_info/>
+        <order>1</order>
+        <prescription/>
+        <source_ui_id>a30d9f50-d12c-4ab8-8295-a0f619849242</source_ui_id>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-29 14:41:14</sys_created_on>
+        <sys_id>16f79b40c32913d0cd47bd33e4013145</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Reimbursement Management">1e83feadc3919f50cd47bd33e4013149</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-29 14:41:14</sys_updated_on>
+        <transform_compositions>[{"id":"06190ffa23a220103a3339e1d7bf65f9","transformType":null,"transformDefinition":null,"order":0,"parameters":[{"id":null,"name":"number","label":"Number","order":0,"attributes":{"":""},"value":"1","type":"int","defaultValue":"","typeLabel":null,"mandatory":true,"choices":[]}]}]</transform_compositions>
+        <transform_definition_id display_value="add">50980bfa23a220103a3339e1d7bf6510</transform_definition_id>
+        <ui_id>d5b135ac-a788-4f3e-8d73-3c39c2cce47f</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>95441b88c3e513d0cd47bd33e4013186</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{flow_variable.current_try}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-29 14:41:14</sys_created_on>
+        <sys_id>56f79b40c32913d0cd47bd33e4013144</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Reimbursement Management">1e83feadc3919f50cd47bd33e4013149</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-29 14:41:14</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>a30d9f50-d12c-4ab8-8295-a0f619849242</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_flow_variable action="delete_multiple" query="model=95441b88c3e513d0cd47bd33e4013186^sys_idNOT IN3b55930cc3e513d0cd47bd33e4013157,3f55db0cc3e513d0cd47bd33e40131ab,3f55db0cc3e513d0cd47bd33e40131b9,7b55930cc3e513d0cd47bd33e401315e,b355db0cc3e513d0cd47bd33e40131b4,fb55db0cc3e513d0cd47bd33e40131cd"/>
+    <sys_hub_flow_variable action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=integer,uiTypeLabel=Integer,uiUniqueId=4c6c4c11-b930-4683-aef3-50ca3a18a3fe</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>retry_timeout</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="Integer">integer</internal_type>
+        <label>retry_timeout</label>
+        <mandatory>false</mandatory>
+        <max_length>65000</max_length>
+        <model display_value="Currency Integration">95441b88c3e513d0cd47bd33e4013186</model>
+        <model_id>95441b88c3e513d0cd47bd33e4013186</model_id>
+        <model_table>sys_hub_flow</model_table>
+        <name>var__m_sys_hub_flow_variable_95441b88c3e513d0cd47bd33e4013186</name>
+        <next_element/>
+        <order>4</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_variable</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-29 14:29:52</sys_created_on>
+        <sys_id>3b55930cc3e513d0cd47bd33e4013157</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="Reimbursement Management">1e83feadc3919f50cd47bd33e4013149</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-29 14:55:05</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_variable>
+    <sys_hub_flow_variable action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=boolean,uiTypeLabel=True/False,uiUniqueId=9f63385e-5453-48b8-bef1-4a4ba395730a</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice>3</choice>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value>false</default_value>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>active</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="">boolean</internal_type>
+        <label>active</label>
+        <mandatory>false</mandatory>
+        <max_length>32</max_length>
+        <model display_value="Currency Integration">95441b88c3e513d0cd47bd33e4013186</model>
+        <model_id>95441b88c3e513d0cd47bd33e4013186</model_id>
+        <model_table>sys_hub_flow</model_table>
+        <name>var__m_sys_hub_flow_variable_95441b88c3e513d0cd47bd33e4013186</name>
+        <next_element/>
+        <order>2</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_variable</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-29 14:29:52</sys_created_on>
+        <sys_id>3f55db0cc3e513d0cd47bd33e40131ab</sys_id>
+        <sys_mod_count>11</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="Reimbursement Management">1e83feadc3919f50cd47bd33e4013149</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-29 16:59:05</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_variable>
+    <sys_hub_flow_variable action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=boolean,uiTypeLabel=True/False,uiUniqueId=31ecfbd7-ba91-4108-b23e-3416cb908a5b</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice>3</choice>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value>false</default_value>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>integration_successful</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="">boolean</internal_type>
+        <label>integration_successful</label>
+        <mandatory>false</mandatory>
+        <max_length>32</max_length>
+        <model display_value="Currency Integration">95441b88c3e513d0cd47bd33e4013186</model>
+        <model_id>95441b88c3e513d0cd47bd33e4013186</model_id>
+        <model_table>sys_hub_flow</model_table>
+        <name>var__m_sys_hub_flow_variable_95441b88c3e513d0cd47bd33e4013186</name>
+        <next_element/>
+        <order>3</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_variable</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-29 14:29:52</sys_created_on>
+        <sys_id>3f55db0cc3e513d0cd47bd33e40131b9</sys_id>
+        <sys_mod_count>11</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="Reimbursement Management">1e83feadc3919f50cd47bd33e4013149</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-29 16:59:05</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_variable>
+    <sys_hub_flow_variable action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=integer,uiTypeLabel=Integer,uiUniqueId=be08890f-808e-4f2f-9535-832150643982</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>retry_count</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="Integer">integer</internal_type>
+        <label>retry_count</label>
+        <mandatory>false</mandatory>
+        <max_length>65000</max_length>
+        <model display_value="Currency Integration">95441b88c3e513d0cd47bd33e4013186</model>
+        <model_id>95441b88c3e513d0cd47bd33e4013186</model_id>
+        <model_table>sys_hub_flow</model_table>
+        <name>var__m_sys_hub_flow_variable_95441b88c3e513d0cd47bd33e4013186</name>
+        <next_element/>
+        <order>5</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_variable</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-29 14:29:52</sys_created_on>
+        <sys_id>7b55930cc3e513d0cd47bd33e401315e</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="Reimbursement Management">1e83feadc3919f50cd47bd33e4013149</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-29 14:55:05</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_variable>
+    <sys_hub_flow_variable action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=string,uiTypeLabel=String,uiUniqueId=5a6dbdc4-51fb-42ce-b16b-3ce8ba55aaa0</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>integration_error_message</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="String">string</internal_type>
+        <label>integration_error_message</label>
+        <mandatory>false</mandatory>
+        <max_length>65000</max_length>
+        <model display_value="Currency Integration">95441b88c3e513d0cd47bd33e4013186</model>
+        <model_id>95441b88c3e513d0cd47bd33e4013186</model_id>
+        <model_table>sys_hub_flow</model_table>
+        <name>var__m_sys_hub_flow_variable_95441b88c3e513d0cd47bd33e4013186</name>
+        <next_element/>
+        <order>1</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_variable</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-29 14:29:52</sys_created_on>
+        <sys_id>b355db0cc3e513d0cd47bd33e40131b4</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="Reimbursement Management">1e83feadc3919f50cd47bd33e4013149</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-29 14:55:05</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_variable>
+    <sys_hub_flow_variable action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=integer,uiTypeLabel=Integer,uiUniqueId=6f06cb4b-50b6-4bc0-80bd-30b08e751864</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>current_try</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="Integer">integer</internal_type>
+        <label>current_try</label>
+        <mandatory>false</mandatory>
+        <max_length>65000</max_length>
+        <model display_value="Currency Integration">95441b88c3e513d0cd47bd33e4013186</model>
+        <model_id>95441b88c3e513d0cd47bd33e4013186</model_id>
+        <model_table>sys_hub_flow</model_table>
+        <name>var__m_sys_hub_flow_variable_95441b88c3e513d0cd47bd33e4013186</name>
+        <next_element/>
+        <order>6</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_variable</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-29 14:29:52</sys_created_on>
+        <sys_id>fb55db0cc3e513d0cd47bd33e40131cd</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="Reimbursement Management">1e83feadc3919f50cd47bd33e4013149</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-29 14:55:05</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_variable>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>integration_successful</element>
+        <help/>
+        <hint/>
+        <label>integration_successful</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_variable_95441b88c3e513d0cd47bd33e4013186</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-29 14:29:52</sys_created_on>
+        <sys_id>3755db0cc3e513d0cd47bd33e40131bf</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="Reimbursement Management" source="x_2335448_reimbu_0">1e83feadc3919f50cd47bd33e4013149</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Reimbursement Management">1e83feadc3919f50cd47bd33e4013149</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-29 14:29:52</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>retry_count</element>
+        <help/>
+        <hint/>
+        <label>retry_count</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_variable_95441b88c3e513d0cd47bd33e4013186</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-29 14:29:52</sys_created_on>
+        <sys_id>3f55db0cc3e513d0cd47bd33e40131a9</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="Reimbursement Management" source="x_2335448_reimbu_0">1e83feadc3919f50cd47bd33e4013149</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Reimbursement Management">1e83feadc3919f50cd47bd33e4013149</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-29 14:29:52</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>integration_error_message</element>
+        <help/>
+        <hint/>
+        <label>integration_error_message</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_variable_95441b88c3e513d0cd47bd33e4013186</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-29 14:29:52</sys_created_on>
+        <sys_id>3f55db0cc3e513d0cd47bd33e40131b7</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="Reimbursement Management" source="x_2335448_reimbu_0">1e83feadc3919f50cd47bd33e4013149</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Reimbursement Management">1e83feadc3919f50cd47bd33e4013149</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-29 14:29:52</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>current_try</element>
+        <help/>
+        <hint/>
+        <label>current_try</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_variable_95441b88c3e513d0cd47bd33e4013186</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-29 14:29:52</sys_created_on>
+        <sys_id>7755db0cc3e513d0cd47bd33e40131d1</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="Reimbursement Management" source="x_2335448_reimbu_0">1e83feadc3919f50cd47bd33e4013149</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Reimbursement Management">1e83feadc3919f50cd47bd33e4013149</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-29 14:29:52</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>active</element>
+        <help/>
+        <hint/>
+        <label>active</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_variable_95441b88c3e513d0cd47bd33e4013186</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-29 14:29:52</sys_created_on>
+        <sys_id>b355db0cc3e513d0cd47bd33e40131b2</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="Reimbursement Management" source="x_2335448_reimbu_0">1e83feadc3919f50cd47bd33e4013149</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Reimbursement Management">1e83feadc3919f50cd47bd33e4013149</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-29 14:29:52</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>retry_timeout</element>
+        <help/>
+        <hint/>
+        <label>retry_timeout</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_variable_95441b88c3e513d0cd47bd33e4013186</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-29 14:29:52</sys_created_on>
+        <sys_id>bb55930cc3e513d0cd47bd33e401315c</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="Reimbursement Management" source="x_2335448_reimbu_0">1e83feadc3919f50cd47bd33e4013149</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Reimbursement Management">1e83feadc3919f50cd47bd33e4013149</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-29 14:29:52</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_variable_95441b88c3e513d0cd47bd33e4013186"/>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>table_name</element>
+        <help/>
+        <hint/>
+        <label>Table Name</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_95441b88c3e513d0cd47bd33e4013186</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-29 14:25:25</sys_created_on>
+        <sys_id>72549f88c3e513d0cd47bd33e40131ab</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="Reimbursement Management" source="x_2335448_reimbu_0">1e83feadc3919f50cd47bd33e4013149</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Reimbursement Management">1e83feadc3919f50cd47bd33e4013149</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-29 14:25:25</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>current</element>
+        <help/>
+        <hint/>
+        <label>Record</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_95441b88c3e513d0cd47bd33e4013186</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-29 14:25:26</sys_created_on>
+        <sys_id>b6549f88c3e513d0cd47bd33e40131b5</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="Reimbursement Management" source="x_2335448_reimbu_0">1e83feadc3919f50cd47bd33e4013149</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Reimbursement Management">1e83feadc3919f50cd47bd33e4013149</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-29 14:25:26</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_input_95441b88c3e513d0cd47bd33e4013186"/>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_output_95441b88c3e513d0cd47bd33e4013186"/>
+    <sys_hub_flow_snapshot action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <acls/>
+        <active>true</active>
+        <allow_high_security_roles>false</allow_high_security_roles>
+        <annotation/>
+        <attributes>browserActivatedIn=chrome,integrationActivatedIn=standalone,labelCacheCleanUpExecuted=true,viewActivatedIn=naturalLanguage</attributes>
+        <authored_on_release_version>29000</authored_on_release_version>
+        <callable_by_client_api>false</callable_by_client_api>
+        <category/>
+        <copied_from/>
+        <copied_from_name/>
+        <description>Converts the reimbursement amount from BRL to USD using the Freecurrency API</description>
+        <flow_priority>MEDIUM</flow_priority>
+        <internal_name>currency_integration</internal_name>
+        <label_cache>[{"name":"Created_1.current","label":"Trigger - Record Created➛Reimbursement Request Record","reference":"x_2335448_reimbu_0_reimbursement_request","reference_display":"Reimbursement Request","type":"reference","base_type":"reference","usedInstances":{"bee0294c-2603-4dca-853e-fae0f6f11e56":["record"],"3ef16266-bc93-493c-8e2f-73e54c5c3411":["record"],"b2f2a5c3-db10-4f5e-962f-434a97e683e9":["record"]},"attributes":{}},{"name":"fa44b7bd-9b49-41c2-acac-2f5c17d4c7d0.__action_status__.code","label":"6➛Action Status➛Code","reference":"","reference_display":"","type":"integer","base_type":"integer","column_name":"","choices":[{"order":0.0}],"usedInstances":{"3df5172a-142e-4f6d-8f43-bc6d67f1e662":["condition"]},"attributes":{"":""}},{"name":"flow_variable.integration_successful","label":"Flow Variables➛integration_successful","reference":"","reference_display":"","type":"boolean","base_type":"boolean","column_name":"","usedInstances":{"90b674ce-b347-421e-8b38-023ab71ae4c1":["condition"],"417b4809-f321-4d83-b971-51291139a455":["condition"]},"attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper","uiType":"boolean","uiUniqueId":"31ecfbd7-ba91-4108-b23e-3416cb908a5b","sourceUiUniqueId":"","sourceType":"","sourceId":""}},{"name":"fa44b7bd-9b49-41c2-acac-2f5c17d4c7d0.__action_status__.message","label":"6➛Action Status➛Message","reference":"","reference_display":"","type":"string","base_type":"string","column_name":"","choices":[{"order":0.0}],"usedInstances":{"2daca31e-589d-4d0d-8a9b-f700250212c1":["integration_error_message-1"]},"attributes":{"":""}},{"name":"flow_variable.current_try","label":"Flow Variables➛current_try","reference":"","reference_display":"","type":"integer","base_type":"integer","choices":[{"order":0.0}],"usedInstances":{"2daca31e-589d-4d0d-8a9b-f700250212c1":["current_try-0"],"90b674ce-b347-421e-8b38-023ab71ae4c1":["condition"],"4cb028df-f4e6-4b51-bef2-00f9249c482f":["condition"]},"attributes":{"sourceId":"","sourceUiUniqueId":"","sourceType":"","uiUniqueId":"6f06cb4b-50b6-4bc0-80bd-30b08e751864"}},{"name":"flow_variable.active","label":"Flow Variables➛active","reference":"","reference_display":"","type":"boolean","base_type":"boolean","column_name":"","choices":[{"order":0.0}],"usedInstances":{"46dc1923-346d-4838-a016-fdef375d560a":["condition"]},"attributes":{"sourceId":"","sourceUiUniqueId":"","sourceType":"","uiUniqueId":"9f63385e-5453-48b8-bef1-4a4ba395730a"}},{"name":"flow_variable.retry_count","label":"Flow Variables➛retry_count","reference":"","reference_display":"","type":"integer","base_type":"integer","choices":[{"order":0.0}],"usedInstances":{"90b674ce-b347-421e-8b38-023ab71ae4c1":["condition"],"4cb028df-f4e6-4b51-bef2-00f9249c482f":["condition"]},"attributes":{"sourceId":"","sourceUiUniqueId":"","sourceType":"","uiUniqueId":"be08890f-808e-4f2f-9535-832150643982"}},{"name":"flow_variable.retry_timeout","label":"Flow Variables➛retry_timeout","reference":"","reference_display":"","type":"integer","base_type":"integer","column_name":"","usedInstances":{"b31e0260-4c18-4209-8213-ce4a5eda4f92":["seconds"]},"attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper","uiType":"integer","uiUniqueId":"4c6c4c11-b930-4683-aef3-50ca3a18a3fe","sourceUiUniqueId":"","sourceType":"","sourceId":""}},{"name":"b31e0260-4c18-4209-8213-ce4a5eda4f92.duration","label":"10 - Convert seconds into duration➛duration","reference_display":"duration","type":"glide_duration","base_type":"glide_duration","usedInstances":{"371abc72-7b0f-4dd2-99e0-5711746544e7":["timer_duration"]},"attributes":{"uiTypeLabel":"Duration","element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper","uiType":"glide_duration","uiUniqueId":"4abd43e6-586c-49fd-9408-fe3cc6b65945"}},{"name":"Created_1.current.amount_brl","label":"Trigger - Record Created➛Reimbursement Request Record➛Amount (BRL)","reference":"","reference_display":"Amount (BRL)","type":"decimal","base_type":"decimal","parent_table_name":"x_2335448_reimbu_0_reimbursement_request","column_name":"amount_brl","usedInstances":{"3ef16266-bc93-493c-8e2f-73e54c5c3411":["amount_usd"]}},{"name":"flow_variable.integration_error_message","label":"Flow Variables➛integration_error_message","reference":"","reference_display":"","type":"string","base_type":"string","column_name":"","usedInstances":{"b2f2a5c3-db10-4f5e-962f-434a97e683e9":["currency_integration_error_message"]},"attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper","uiType":"string","uiUniqueId":"5a6dbdc4-51fb-42ce-b16b-3ce8ba55aaa0","sourceUiUniqueId":"","sourceType":"","sourceId":""}}]</label_cache>
+        <master>true</master>
+        <name>Currency Integration</name>
+        <natlang/>
+        <outputs/>
+        <parent_flow display_value="Currency Integration">95441b88c3e513d0cd47bd33e4013186</parent_flow>
+        <remote_trigger_id/>
+        <run_as>system</run_as>
+        <run_with_roles/>
+        <sc_callable>false</sc_callable>
+        <status>published</status>
+        <sys_class_name>sys_hub_flow_snapshot</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-29 14:55:07</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>3d2b9308c32913d0cd47bd33e401314f</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_overrides/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="Reimbursement Management">1e83feadc3919f50cd47bd33e4013149</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-29 14:55:07</sys_updated_on>
+        <type>flow</type>
+        <version>2</version>
+    </sys_hub_flow_snapshot>
+    <sys_translated_text action="delete_multiple" query="documentkey=3d2b9308c32913d0cd47bd33e401314f"/>
+    <sys_variable_value action="delete_multiple" query="document_key=3d2b9308c32913d0cd47bd33e401314f"/>
+    <sys_hub_flow_stage action="delete_multiple" query="flow=3d2b9308c32913d0cd47bd33e401314f"/>
+    <sys_flow_cat_variable_model action="delete_multiple" query="id=3d2b9308c32913d0cd47bd33e401314f^sys_idNOT IN752b9308c32913d0cd47bd33e4013151"/>
+    <sys_flow_cat_variable_model action="INSERT_OR_UPDATE">
+        <id>3d2b9308c32913d0cd47bd33e401314f</id>
+        <name>Currency Integration</name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-29 14:55:07</sys_created_on>
+        <sys_id>752b9308c32913d0cd47bd33e4013151</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-29 14:55:07</sys_updated_on>
+    </sys_flow_cat_variable_model>
+    <sys_flow_cat_variable action="delete_multiple" query="flow_catalog_model=752b9308c32913d0cd47bd33e4013151"/>
+    <sys_hub_flow_input action="delete_multiple" query="model=3d2b9308c32913d0cd47bd33e401314f^sys_idNOT IN792b9308c32913d0cd47bd33e4013153,792b9308c32913d0cd47bd33e401316a"/>
+    <sys_hub_flow_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=document_id,uiTypeLabel=Document ID</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent>table_name</dependent>
+        <dependent_on_field>table_name</dependent_on_field>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>current</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="">document_id</internal_type>
+        <label>Record</label>
+        <mandatory>true</mandatory>
+        <max_length>200</max_length>
+        <model display_value="Currency Integration">3d2b9308c32913d0cd47bd33e401314f</model>
+        <model_id>3d2b9308c32913d0cd47bd33e401314f</model_id>
+        <model_table>sys_hub_flow_snapshot</model_table>
+        <name>var__m_sys_hub_flow_input_3d2b9308c32913d0cd47bd33e401314f</name>
+        <next_element/>
+        <order>100</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-29 14:55:07</sys_created_on>
+        <sys_id>792b9308c32913d0cd47bd33e4013153</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="Reimbursement Management">1e83feadc3919f50cd47bd33e4013149</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-29 14:55:07</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>true</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=792b9308c32913d0cd47bd33e4013153"/>
+    <sys_hub_flow_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,test_input_hidden=true,uiType=table_name,uiTypeLabel=Table Name</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>table_name</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="">table_name</internal_type>
+        <label>Table Name</label>
+        <mandatory>false</mandatory>
+        <max_length>200</max_length>
+        <model display_value="Currency Integration">3d2b9308c32913d0cd47bd33e401314f</model>
+        <model_id>3d2b9308c32913d0cd47bd33e401314f</model_id>
+        <model_table>sys_hub_flow_snapshot</model_table>
+        <name>var__m_sys_hub_flow_input_3d2b9308c32913d0cd47bd33e401314f</name>
+        <next_element/>
+        <order>101</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-29 14:55:08</sys_created_on>
+        <sys_id>792b9308c32913d0cd47bd33e401316a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="Reimbursement Management">1e83feadc3919f50cd47bd33e4013149</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-29 14:55:08</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=792b9308c32913d0cd47bd33e401316a"/>
+    <sys_hub_flow_output action="delete_multiple" query="model=3d2b9308c32913d0cd47bd33e401314f"/>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=3d2b9308c32913d0cd47bd33e401314f"/>
+    <sys_hub_trigger_instance_v2 action="delete_multiple" query="flow=3d2b9308c32913d0cd47bd33e401314f^sys_idNOT IN822bd308c32913d0cd47bd33e4013123"/>
+    <sys_hub_trigger_instance_v2 action="INSERT_OR_UPDATE">
+        <comment/>
+        <display_text/>
+        <flow display_value="Currency Integration">3d2b9308c32913d0cd47bd33e401314f</flow>
+        <generation_source/>
+        <name>Created</name>
+        <published_version/>
+        <remote_sys_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-29 14:55:09</sys_created_on>
+        <sys_id>822bd308c32913d0cd47bd33e4013123</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-29 14:55:09</sys_updated_on>
+        <trigger_definition display_value="Created">798916a0c31322002841b63b12d3ae7c</trigger_definition>
+        <trigger_inputs>H4sIAAAAAAAA/9VYa2/iOBT9K1E+7UqMlAcU6LcZ2tFW6rQrYHY1qqrISWyw1jiM46RlR/3ve50HhDwoFNKln9rYiX3u8bnnXvPwS2fIxUy/1KfIZVjv6JRLLDhi09USw7BUww5HCzW3QNxHMhAr/VKKCHd0IoLFFC+WDEl4mSAWwmAgfCz0S7Ojx4hFeLIKb3xYCb5PlsnW1LNpeH52LNvudbsDR2C6cCPHyP4RIV5gLuHpZ4RDCZ/4NITNVn9lX46Lr2nj9WvenDJfYK5fPjx29CUSsLFUoH6VpiRE6WxRoN2lsVKF2SMeGlrY8GzTtizDsAZd072wXdPybYQNA94r81eKUdbQuCEIP0vMfeyvuaswLDDy7zlbrd+YwwGlbC7Qc0j/hdUHhnqPYIjKw+nc+tHJGEuHvXlAPXy/lDTg6UiKM50MWLTgdyl+xTUmKGIy5xpGohDWw0sFWYHIEJHJPHga5xt+pTyJLptkgYfY+glJKagbSRyqoyCUwaE4KTdhEIkE/fh6dD++cv7+PB39cT12xteT6fhmNL2+0l+SuJyfkVoxRZhhcdJwXtYC+UoxUwfIo4ULaDp66Am6lJ89SeNcqS+djfpHAfdpwkolA7x8KtzOgDz6XSlgGI1J4BV2zBMBLYIIgnEFu5nc3U+vv/05/VEV/Zv1PSpGkuj74gIhH6MGfbukoO8iQzUhyBqyiizsUno2so/Uu4bxP4k9M7y3av0JcRk6MnCQ7zsFlsAaYGEVYuBjdrXZD8bpbAbpQfkykuGr4k9jq2bA69oXEYclnPUJVTMgIXLN6C0Fj718gPydKMNNjuETmBnJycsiIrfZBuOIawHXvEgIZdNw8Fq+mZbAVmIhNws0y6iHhRn2ZEEt5HtYfPpGw5DyWSGYJizJC1UwbFVElJv1MRgeT2kO1SOJS/GczBPys038wDQJcTGxjL5yA9OwXWIafaOHiG8bhmcV/KAKsRG7LMmoFV84zBXCRMBsD02Uic/AG8UM2kvg8XZ25CQo4WTmMzoNNPNE0CwFrWSi9kEuuhZrOnxVat52hHbiTgP5MYIv/DzGfTqJPVyTsOAJ/Pl4xySBwDMBxd8vW5XaQqPwd+uNdrzSRd4/u1Fs3tB+yw7193Pzzc2hrNsqvmrNMW1iukPcxQYYpQ0e6faGQ9dDFiH9iz62zJJjbsDVIv4QTvmKGOI6NTW5Zq2847qsOMAvjwBY8c6DAR7vmplcaz0znfsY7vg0x9wBqMJhNLmVl0xyxqiP87nTekBl63iT9afygdssKLU7GQy9ntnve324Q4ELkC52kdm1emjYv7AHvZILVODtgi5r2HqXm1W4ChMgDQ7xPZ06r58U2pRyiKVUhevoap98jtL9CoVWnZCWeE4gNMWudrN5UZtgKJvJVbut6h/IeaXuA5IvML6FRPWQdwH/VIOuxYschzvFPsQ1IDu3LqWkqHj7EFq63eHuoDckdr1LkWGdS20gNoM/+65lT4HEjVKra1/2Tde4Nusb+403ZFxJPMVGZEendCpSzJOTYrVHin10d5ZnaOOV9i1gP1AVTFqTk5XCgGMnILVmTomW/QSKfc1daXKOgVsG/TjsrCkYLVabtM+u1EIY1rKWqLUyp86kTMpVoMGEJt6FlnZqXUk373E3x34f9Xp2Q1c+LN/N62C+EsXZV76DhRPX6XBn+Tts3fKatQWwkGbbOtmztJ006vr6dlzUtRXutaiPr127flmoQXGmVenxP9FmAju2IAAA</trigger_inputs>
+        <trigger_outputs/>
+        <trigger_type>record_create</trigger_type>
+        <updation_source/>
+    </sys_hub_trigger_instance_v2>
+    <sys_hub_action_instance_v2 action="delete_multiple" query="flow=3d2b9308c32913d0cd47bd33e401314f^sys_idNOT IN462bd308c32913d0cd47bd33e401311e,4a2bd308c32913d0cd47bd33e401311f,4e2bd308c32913d0cd47bd33e4013120,c22bd308c32913d0cd47bd33e4013120,ca2bd308c32913d0cd47bd33e401311d"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Freecurrency API Action">22c35b48c3e513d0cd47bd33e4013190</action_type>
+        <action_type_parent display_value="Freecurrency API Action">48d1db44c3e513d0cd47bd33e4013170</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>22c35b48c3e513d0cd47bd33e4013190</compiled_snapshot>
+        <display_text/>
+        <flow display_value="Currency Integration">3d2b9308c32913d0cd47bd33e401314f</flow>
+        <generation_source/>
+        <order>6</order>
+        <parent_ui_id>90b674ce-b347-421e-8b38-023ab71ae4c1</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-29 14:55:09</sys_created_on>
+        <sys_id>462bd308c32913d0cd47bd33e401311e</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Reimbursement Management">1e83feadc3919f50cd47bd33e4013149</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-29 14:55:09</sys_updated_on>
+        <ui_id>fa44b7bd-9b49-41c2-acac-2f5c17d4c7d0</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/4uOBQApu0wNAgAAAA==</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=462bd308c32913d0cd47bd33e401311e"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Convert seconds into duration">3b9813c0c32913d0cd47bd33e40131d6</action_type>
+        <action_type_parent display_value="Convert seconds into duration">bc881f80c32913d0cd47bd33e4013132</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>3b9813c0c32913d0cd47bd33e40131d6</compiled_snapshot>
+        <display_text/>
+        <flow display_value="Currency Integration">3d2b9308c32913d0cd47bd33e401314f</flow>
+        <generation_source/>
+        <order>10</order>
+        <parent_ui_id>4cb028df-f4e6-4b51-bef2-00f9249c482f</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-29 14:55:09</sys_created_on>
+        <sys_id>4a2bd308c32913d0cd47bd33e401311f</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Reimbursement Management">1e83feadc3919f50cd47bd33e4013149</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-29 14:55:09</sys_updated_on>
+        <ui_id>b31e0260-4c18-4209-8213-ce4a5eda4f92</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/41Sy27bMBD8F55lwaoEy/KtSBAgQNsATZtLEAgrcmUToEiFDyeq4X/v0mLVNLn0uLOvmdl9PDEp2I7VdbMtSr7m5aemKMWai6ruRFlitS7KQnQsYxoGpEqH3GjhCDiCChE5nXplXtojWAmdwtyit1Pr5YAm+POZKoV0o4LpITUQwg9SCYua7R6fMjaCpeEeLdud3qX+l52CDtU/9D7w9dMYAak97mnVDHxJfbcLaqyIRIqM4atHLZAY9KAcZmwALcAbO7Gdt4EAiyDutJqWigNNnxUO8OrkL1pYrWNdjySJJ/VL2CZnZri/Bg/3NJn7YBejjOToZjME9hCUv3qLzQV3o5dGzy0+XiF1GxUG/W12gi0D3hwiOCKBY9QZmScZ/f3BvHz/w/JG6oslKakMB7VE4L2VXfCRz4kF+eO9yzP00WdUONDOdoBxlHrfjtYc5WUP0R7yvaIgv3yWQCf3OgceNeZ0AchvCL++wA/p7b7SmLTvp5bPAW/j52x7XkBdNquGC1hVWItVU9TFqttsSl421bbbIDtnzE3uSoFzf62iG7XPIQqdjUsWtbPLsYVbOfrPROqIyY3z02+RmvBIUAMAAA==</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=4a2bd308c32913d0cd47bd33e401311f"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Update Record">f9d01dd2c31332002841b63b12d3aea1</action_type>
+        <action_type_parent display_value="Update Record">baf174c8c3c232002841b63b12d3aee4</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>f9d01dd2c31332002841b63b12d3aea1</compiled_snapshot>
+        <display_text/>
+        <flow display_value="Currency Integration">3d2b9308c32913d0cd47bd33e401314f</flow>
+        <generation_source/>
+        <order>17</order>
+        <parent_ui_id>417b4809-f321-4d83-b971-51291139a455</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-29 14:55:09</sys_created_on>
+        <sys_id>4e2bd308c32913d0cd47bd33e4013120</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Reimbursement Management">1e83feadc3919f50cd47bd33e4013149</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-29 14:55:09</sys_updated_on>
+        <ui_id>b2f2a5c3-db10-4f5e-962f-434a97e683e9</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+VVXU/bMBT9K5WfqyhpWgR9m6iQJjGQysQLY5Zj37aWnA/8Ueii/vfdxE4aQcdA4mFofarvh33O8T3xXU2kIHMyBREnZ8kJT5M0ncTx5HSaZCdplkxEygASMiYFywErNfBSC1xvmXJNoK7PNTALgiYRd1pDYfd7zAtpKsV2t6EMI3wjlcA8md/dj0nFNO5oQZN5/Sz1VkiKZaCwdNlheo7R7qpmLUrucsRFZRe8DJ2LkBl9XWAGmxo4STwm8GShEIBAVkwZGJOcFYLZUu/I3GqHASQtrgu16ys2srCeaM6ejPyFJ0/jpm4FyIwHEfolDQL58GrBLLvBnbl1uterlByM10TAijllz4cxX3BdWVkWvsWyTHXdpXJ5ceUVIf0Gg/twBkFA1fBskHtaq5tN+bjsQF7IopUkUFQlZ6pfMWu1zJxt4NQEFLQa56yqZLGmlS63sm1GKHm0VriIVqp8xDONXBcR4w3uCFVl0QXGF234lmnZkPiG22DzfkzMzpwrZsyBCmpIH1yDxBMLFGirQisBbSehaeZaVvYLHrWFAHw/DkOfzV6bMH52GKjBnofBf6KTNJ1Np6dUg8wzR+PwRxuvhIYHB8a+9MJyWDZa9mXvM8gb4HcG+d6OxXE6wSMvYpfD3tGVTwSHzD7MIaefySGBxqe3yN+MEU9e/fQOJqn1ghmYwr8AfEfxqmGtWYOfGsusMz9cHKdiGAetS/3zaEubojkYw9bgO+u6lWYb2Ed/LD/2/PwzuN7n8TfcROfxCwlKmCNX0xkcchTEAvVX9czkITm6Dcn+Kfwwpycncfv7RH7/b17E+99sifo/CAoAAA==</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=4e2bd308c32913d0cd47bd33e4013120"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Update Record">f9d01dd2c31332002841b63b12d3aea1</action_type>
+        <action_type_parent display_value="Update Record">baf174c8c3c232002841b63b12d3aee4</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>f9d01dd2c31332002841b63b12d3aea1</compiled_snapshot>
+        <display_text/>
+        <flow display_value="Currency Integration">3d2b9308c32913d0cd47bd33e401314f</flow>
+        <generation_source/>
+        <order>14</order>
+        <parent_ui_id>2dfaafd0-6638-49d6-a4a7-770e716be211</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-29 14:55:09</sys_created_on>
+        <sys_id>c22bd308c32913d0cd47bd33e4013120</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Reimbursement Management">1e83feadc3919f50cd47bd33e4013149</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-29 14:55:09</sys_updated_on>
+        <ui_id>3ef16266-bc93-493c-8e2f-73e54c5c3411</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+VWW08bRxT+K6N9AuouaxsQMU8UilopDZKJeImT0ezOWXuq2Uvm4tix/N975rJrBwglUqQK1S/2nOt3Lt+MP2wSwZNJcgI8G74ZnhXj4Xg8yrLR+ckwPxvnwxEfM4BhMkhqVgFaKigaxfG8ZNI6wWZzpYAZ4HSYFlYpqM12i3oudCvZ+j6aoaRYCMlRn0w+fBwkLVMY0YBKJpsHqpdCkiwHiabTDtNDjGbdujNvClshLio64dvoeR015M9r1KCTgzPMBgmsDNQcEEjJpIZBUrGaM9OodTIxyqIAi+a3tVz3FgtRm1BoxVZafMXMJ5mzKwErK2IT+iONDQri8poZdoeRC2NV369GFKBDTziUzEpztS8LBretEU0dXAzLZefdSFvV70JHkj7A3jysRhDQujod8lBWebdovkw7kDei9i2JJcqmYLI/MWOUyK1xcDYJSPA9rljbinpOW9UshXdGKFU6l3hIS9l8wZxazOuUFQ53il1l6Q3Kr734ninhivgLw6DzdpDotb6STOtdKdhD+tk6JKGwWAL1XfAtoH4TnHOhRGsuMdUSIvDtIC59fvrchhVvdgu1F3O3+Cs6Go9PT07OqQJR5ZZm8YfSoRMKPlvQ5jEXpvtmZNqb/RhBXgC/I8h7vxZPlxM58kj2dt+XvAuKyJDTn8aQ89fEkFjGq6fIvxEjGz179e5tkueC3iMFqxqLaazmM5tlY17yX0Mm4J/C61CsKa4BzBVztVFtmLE6GH8jtwVOUT/tBEo1ilaoZ3MIvo9Z9l9C+TEmv6DfHZNvBEiunxhAR2OosAcGaBjIAypHJbmPyv7B+2l8Hp5l/vOKWP0/ePdCiUHmMO+o4U7P2SbHR7P66OjSM4A4uMeXHj9x+InVWDIxCyAlp17S5H9DYVJy5wOQympDFOBwa8KIX8qUuIi3bvVIbascv4QmTVlqMCRfk1+GRNTkd8cr8gfuoHQp7iB0zYNZMiH9q9T4FdAkrhSxLQJrFUJ1PrMknSWElUi8Dp5zhxVDGsAE0SiiF40yOIGCBO52himOeD4H1f2lTb2hG6GvC7NeuFixsj6KEx7Pahc59Pg3JbvIeAtowA4yc/C9JHEuuZKHFyEKrIoFq+cwdbT9fiB6RmmpAPorirWCxkXrQlC8scDFjaAPdgiPvslzmJrmRqyAH4wOL3DRNFsC7/mz3W4//gOCDo5WNwwAAA==</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=c22bd308c32913d0cd47bd33e4013120"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Update Record">f9d01dd2c31332002841b63b12d3aea1</action_type>
+        <action_type_parent display_value="Update Record">baf174c8c3c232002841b63b12d3aee4</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>f9d01dd2c31332002841b63b12d3aea1</compiled_snapshot>
+        <display_text/>
+        <flow display_value="Currency Integration">3d2b9308c32913d0cd47bd33e401314f</flow>
+        <generation_source/>
+        <order>4</order>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-29 14:55:09</sys_created_on>
+        <sys_id>ca2bd308c32913d0cd47bd33e401311d</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Reimbursement Management">1e83feadc3919f50cd47bd33e4013149</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-29 14:55:09</sys_updated_on>
+        <ui_id>bee0294c-2603-4dca-853e-fae0f6f11e56</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1TW2siMRj9K5JnGWYcFevboggL3RZs8aVbQib51EDm0lysrvjf95uZzOjablHowxbWJ/NdknPOnPO0J1KQMemDCKObaMjjKI57Ydgb9aNkGCdRT8QMICJdkrEUcFIDz7XA84YpVxb2+4kGZkHQKOBOa8js4YB9IU2h2G7hx7DC11IJ7JPx03OXFEzjjRY0Ge/PWpdCUiwBhaPzBtM5RrsryrPIuUsRF5VN8dZvTn2n832KHVwq4URhl8DWQiYAgSyZMtAlKcsEs7nekbHVDgtIWtxnatdOrGVma6Ip2xr5C1/uh+XcEpAZ9yK0R+oFqsvLKbPsAW/m1ulWr1xyMLUmApbMKTs5rdUD94WVeVavWJaoZjtXLs3uakVIe8HJ93AGQUBR8iyR17SWD+v8dd6AnMmsksRTVDlnqj0xa7VMnC3h7AkoqDROWVHIbEULnW9ktYxQ0mCl8BAsVf6Kbxq5ygLGS9wBqsqCGdanVXnBtCxJ/MBrcPnQJWZnJooZc6SCGtIXVyKpiXkKtFKhkoBWTiiXuZaF/YZPbcADP3S96cPehw6Do6Eqr5sT09dG5zuK3xxWmpVMqLHMOvPThWEs2nq2epuFK7evy80FrJrczCQoYd6h6XNjIUXYFmhN+8/oPPpmZ+GbbXo+LT7RMKx+/0P074YoGXxkN35zdNfJnccgbWkvjgf9/ohqkGniaOj/aFMroeEFPWnfhmh+OtaZt2PXpeUC+E1aHitbvE+nCcx57fZ0t3NXN3xQBp+Wk9FXSoin8eUj8rdgPP8GE6aDc1QJAAA=</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=ca2bd308c32913d0cd47bd33e401311d"/>
+    <sys_hub_sub_flow_instance_v2 action="delete_multiple" query="flow=3d2b9308c32913d0cd47bd33e401314f"/>
+    <sys_hub_flow_logic_instance_v2 action="delete_multiple" query="flow=3d2b9308c32913d0cd47bd33e401314f^sys_idNOT IN022b9308c32913d0cd47bd33e40131c4,022b9308c32913d0cd47bd33e40131cf,422b9308c32913d0cd47bd33e40131c9,462b9308c32913d0cd47bd33e40131ca,4a2b9308c32913d0cd47bd33e40131cb,4e2b9308c32913d0cd47bd33e40131cc,822b9308c32913d0cd47bd33e40131c2,822b9308c32913d0cd47bd33e40131c7,822bd308c32913d0cd47bd33e401311c,8e2b9308c32913d0cd47bd33e40131c5,8e2bd308c32913d0cd47bd33e401311a"/>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">ae26138cc3e513d0cd47bd33e40131e7</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="Currency Integration">3d2b9308c32913d0cd47bd33e401314f</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="If">af4e1945c3e232002841b63b12d3ae3e</logic_definition>
+        <order>2</order>
+        <outputs_assigned/>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-29 14:55:08</sys_created_on>
+        <sys_id>022b9308c32913d0cd47bd33e40131c4</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-29 14:55:08</sys_updated_on>
+        <ui_id>46dc1923-346d-4838-a016-fdef375d560a</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1V0WrbMBT9laJnE+y4CWveSkqhsK2wlr5sxVxLciImS54kJ/VM/n1XspyEJWML2+PerKN7b845PtfpiW5d0zr7rG+tFStFFp9fEyKUx/C5JwpqThaEasWEE1qRhGxAth7r+0rqbbEBI6CUfALUiQ3f7b60aZqzCqTlWM2EbSR0Lxc10bWQzPBIpwGDLBw3ZNH/dCUYzryBWTXL0hnNp/N8mqbTd9dZOc/LbMpy4NdzHCih5BJLl0c6zkhzXeMh64xQq3h+H1ufRlAb5qlM04TwN8cV40giME9IDYqB06YjC2daBAwH9qhkt69YC+VwGvG1b1Z8535SmvrKiqMuyofb/bGIDg5wdQcOkEpLXWtiKV1rQbkdHGG8gla65TE2FDw2QWVocd782K1lW6uPgxlkP2B8YYi0Fknwxiv13KOQ6mmtt59GlvdCBVfipdQU5P4EDr0rW+f59IRLXuOgooamQUeLxuiNCM3IpZ6sJB4mISWM+0yGjGg1QWNhco/4XYBfYoQ+4BhsxizYwlIjmlHbEKZdQmxnlxKsPWhEc4tvrWc4KI7aisEe3xIG3YZwRhm75HQbigAcVuJBOb4y4K+uGA/ZBofxOFmDXxdeFv0qhSq7odn56EN+LvpXQ6JPF2BUc8kWZL/Zgoj80RrMZv+34K+3wNMswQpahK84jvMfon+4Bq8+7sOP7s2mwiK3Z489jP8d/qLDRAl6DG21+epVHbDdD0xyd5WFBgAA</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">ed2b5308c32913d0cd47bd33e4013182</block>
+        <comment/>
+        <connected_to>3df5172a-142e-4f6d-8f43-bc6d67f1e662</connected_to>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="Currency Integration">3d2b9308c32913d0cd47bd33e401314f</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="Else">1f781bf3c32232002841b63b12d3aee6</logic_definition>
+        <order>12</order>
+        <outputs_assigned/>
+        <parent_ui_id>90b674ce-b347-421e-8b38-023ab71ae4c1</parent_ui_id>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-29 14:55:09</sys_created_on>
+        <sys_id>022b9308c32913d0cd47bd33e40131cf</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-29 14:55:09</sys_updated_on>
+        <ui_id>2dfaafd0-6638-49d6-a4a7-770e716be211</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/6tWyi8tKSgtKQ7JdywuzkzPU7KKjtVRyswDiUHYZYlFmYlJOalQbkpqcmZxZn5eCEjME0ldSmVeYm5mMrJQeX5RdlpOfjlCrBYAD1ouqHEAAAA=</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">bd275fccc3e513d0cd47bd33e4013196</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="Currency Integration">3d2b9308c32913d0cd47bd33e401314f</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="If">af4e1945c3e232002841b63b12d3ae3e</logic_definition>
+        <order>7</order>
+        <outputs_assigned/>
+        <parent_ui_id>90b674ce-b347-421e-8b38-023ab71ae4c1</parent_ui_id>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-29 14:55:09</sys_created_on>
+        <sys_id>422b9308c32913d0cd47bd33e40131c9</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-29 14:55:09</sys_updated_on>
+        <ui_id>3df5172a-142e-4f6d-8f43-bc6d67f1e662</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1VXW/aMBT9K52fIUpCoIO3iqpSpW2V1qova2Xd2A5YM3bmD1qG+O+7zgeggbRV6+Pe4uN7r885OU62xARfB+8ezJVzcqHJ7NvzgEgdMXzeEg0rQWaEGc2ll0aTAVmDChHbbisoivKy5MNpWUyHRcbyITBgw7was+ySF+ySpwmlwGIndR58cJQmzHCx2314Cmk64ilO5NLVCjaP7z6YLaXiVnSyarCoxgtLZtvftiTHc6cwrsZZOmajfDLK0zT/WGTlZFRmOR+BKCY4UEEpFJbOj/w4Y5Hf1BFy3kq96Nafutb7HjSWRyp5OiDi1QvNBZKoQDkxICvQHLyxGzLzNiBgBfA7rTb7iqXUHqeRWPvq5E8RJ6VprKwE6mKi3d0vaedyC1fX4AGpBOaD7UrZ0kgmXOsIFxUE5efHWFtwVzcqmxYPpeq7jQor/aU1g+wH9C8VkeCQhKij0si9E1LdL83L157ljdSNK92mMgzUfgUevSuDj3y2RCixwkF0BXWNjtLamrVsmpHLKlkoXCSVMi94aMx20sYlQWMhuUH8uoEfwcqo4jOOwWbMgqOOWVn32prDyW5A3MbNFTh30Ijm0h8hMmwVd9poa09saQZd4cFr0cnYDU5vFW2Aw9W61V4sLMStiwqkiq/o5JqcL3pb5KsUqmzKsvORh9G5yF+0ST4Nfq/iLenP/pD+Dvmr+I/H/9P/z+mPNEtwktHmL4Dj4gfoHeP/HGPeHro3m0mH3B4idtv/e+LGBhMl2TH0Yuz3qOqA7X4B8RHIXsUGAAA=</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">f5679700c32913d0cd47bd33e40131ea</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="Currency Integration">3d2b9308c32913d0cd47bd33e401314f</flow>
+        <flow_variables_assigned>current_try,integration_error_message</flow_variables_assigned>
+        <generation_source/>
+        <logic_definition display_value="Set Flow Variables">4f787d1e0f9b0010ecf0cc52ff767ea0</logic_definition>
+        <order>8</order>
+        <outputs_assigned/>
+        <parent_ui_id>3df5172a-142e-4f6d-8f43-bc6d67f1e662</parent_ui_id>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-29 14:55:09</sys_created_on>
+        <sys_id>462b9308c32913d0cd47bd33e40131ca</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-29 14:55:09</sys_updated_on>
+        <ui_id>2daca31e-589d-4d0d-8a9b-f700250212c1</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1Xy27bMBD8F55Ng7Io+XELEgQI0DZAk+ZSBMLyIYcoRSkklcQ1/O8lLdnOC0GCpj3pJg7J3dnhDhZao7r1TevdZX3knFoatPh5PULKRCx8r5ESaIFKlmWCEc5TmSWpIFzQKRNpKilJ0oQLNEIGKhlO8tZaaXzh7SqAd6DbiK7XpQgQGFfWtlpASsS8zAgWyYRjCmyGZ5N5hoGUeTKf0fmETjabcF8o12hYXfVhAsJvlBYhQ8ezARvSemnRYv1s6728NTCpXxB/tRq/aiKojJfLkLIDvvT3z/ZobUUklI+QfPDSCBmYlKCdHKEKjABfh2g7xEoQ50YfgJsQviu1ggenfoeMeUYIiUdLGdjwXon9suhV6uDyBDxceNty39q9aLXi0nXCCFlCq/3xY6w7cN54VZvuigemd7dr3VbmW6cI2gd49CitCyRkE2uN5PtKyoub+v77juWpMltZ+k1dc9D7FXhvFWt95LNGrbp8rnQHvdRaalnFB6qgaZRZFo2t79Q2T6BdjZc6LMalru8Dv9jeY+CxxnF4BRifBvxkC1+BVbHgryFMn++HUbetPItdlJck54wynBGWY8o4wTPCBE4JIzM5zZJZTtFmhNzKHWtw7iBVeKPito2FdsL1EhWdyvEKt6rxR4HUnezV2Ix607H0reZl9NCmW50sxMoKaW1ti0o6B0v51IJAKQsR8JzROaYJn2DgwPGkzHgyFZRPBRkXRadQ4Tz41hXFuA/1mh8/JebHHP0OUXaOfkuVdwjXu92FzjTLZ2a/2IG915PB63/r9b3OT62+V/q/OD2DXDDBKc6SkmE64RKzJGc45XLGIMsAgHyi06+jPTs+w7Adhu0wbIdhOwzbYdgOw/YfDVshuXKB52Ukdbb7x40bq9Cjij+G7mv7K1Z4wDZ/AJ7/ZRAtDwAA</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">53081f40c32913d0cd47bd33e40131b1</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="Currency Integration">3d2b9308c32913d0cd47bd33e401314f</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="If">af4e1945c3e232002841b63b12d3ae3e</logic_definition>
+        <order>9</order>
+        <outputs_assigned/>
+        <parent_ui_id>3df5172a-142e-4f6d-8f43-bc6d67f1e662</parent_ui_id>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-29 14:55:09</sys_created_on>
+        <sys_id>4a2b9308c32913d0cd47bd33e40131cb</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-29 14:55:09</sys_updated_on>
+        <ui_id>4cb028df-f4e6-4b51-bef2-00f9249c482f</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1VXWvbMBT9K0XPxthxE9a8hZTCYFthLX3ZirmRrxMxWfL0kdQL/u+78kcS0sBW1se9WUf3Xp1zfGTvmfau9s4+6oW1Yq3Y/NtzxIQKGD3vmYIK2ZxxrQrhhFYsYluQPmD7fSn1Lt+CEbCSGHNvDCqXO9O07XefJBk/LzFImznXXrm2pVGFsLWE5un9JvKNkAU19UJqMMTfoWHz/dmWKOjAG5iW0zSZ8mwyyyZJMvlwna5m2SqdFBng9YwGSlihpNLliQMXTHFNHSDrjFDrYf1paH0YQW2KQGWSRAxfHKoCiUQJ0mLEKlAFOG0aNnfGE2AQinslm0PFRihH01iofbHiF4ZJSRIqSyRdHPvdwzIf7O3h8hYcEBXPnTdDKd9owdH2jhRYgpdueYr1Bfd1p7JrccH2oVtLX6kvvRnsMGB8m4R4SySwDkoD90FI+bDRu68jyzuhOleGTak5yMMKHHm38i7w2TOUWIU8VFDX5GheG70VXTNxqeK1pEXc5aPAkOYYeCAek7EQ3xF+28FPQ3g+0xhqpizY3HIj6lFbdzhrI2Ybu5Rg7VEjmZv/9IFhr3jQlvf2hJZu0IIO3uIgo41e36O8A46XaeEcVrWzVwYrEKrPy9n1uFjztsCXCZTpDU8vBx6yS4G/6nP8OvajhrdkP/1D9gfkr8I/nf7P/j9nP9BcgRU87776NC58ft4x/M8h5P2hB7O5sMTtMWAfx39N2GgoUYKfQjttfgRVR6z9DdVgyqW1BgAA</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">d92b5308c32913d0cd47bd33e4013173</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="Currency Integration">3d2b9308c32913d0cd47bd33e401314f</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="Wait for a duration of time">fdb2541473031300b61e66476bf6a70e</logic_definition>
+        <order>11</order>
+        <outputs_assigned/>
+        <parent_ui_id>4cb028df-f4e6-4b51-bef2-00f9249c482f</parent_ui_id>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-29 14:55:09</sys_created_on>
+        <sys_id>4e2b9308c32913d0cd47bd33e40131cc</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-29 14:55:09</sys_updated_on>
+        <ui_id>371abc72-7b0f-4dd2-99e0-5711746544e7</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1ZbY/aOBD+KyifWS7OGwvfqt1bqVLvelrQfqmqyHEmYNUkqePslkP897MT5wUIbLiyFVX7aTczzviZmecZbNgYSS7SXGTz5F2W0UVsTD99Hho0Vjb5/8agoTE1nMnYdm+RM7ZNG9mmGXgIPM8Ze0Hk4fGtawyNGK9ArgxzjgVNYl+sU5DmZ8xyZYdvKaOECr9aIH0hzVKG1096yZ96yaC1hCwpCzloWCnmchcB3Jhu9lx9YTIcAJNL7/Ueg3mJ8wj84s9U7pVQUj1/0CHuKmPCQwUJmeZQ5ikgDkGiiTDLYGiscBxikfB1beGAw48xawxLGgsZz1CLv2X0X7mjY6p1Ecj8CJS++tHXdSvN0T0WeCZ4TkTO9dISbtm/KuGu6p5qjk7K3A6bGI/ApPsZumJw7euIgdox/gFOIBZ40Rklrb0dcaytbHQIEc6ZuLtciugCKVoXStFWKZbt+5gWrqlhK97hgFXNTVi+iv8u+WrUBXk6JbRyyf3ressziQpSRWHFSU3QaLZMXh4r/j3QuMCqnSwhmNVPWAhOg1yo1mwMYLCSgfwVTlMaL/yUJ8+0eFmmsRotmHwYRSx5kZuq6TPCRAEZScXg0YO03xfmJ8ypKsBfMox8eTs0snV2x3CWNWWQ8vC/5gpJWRSdg1+UsHiFcJqKd0R1UMNVTSsGRxCh0EMeCsa2Z8nBYTvEI+BNABDCE8tsBkSre4KugPvFqPQlYFDPrT4fDriz51kPWB2cK3ANClwDhWuggfXOQA+9ojuF3W85quknxw78MS/tbzAAi1iXmIBdI+NQY2dJ7GfRiWRR5pe017kVm7+Bfm5N27bNCXHtcU3UMASIonGALEAN+0rKNRy8rGB64DgUzElwWguSoLAoStrWwPva+lsBv7gCIEKOS44dPYMDknUcDDabwEZgWp554xB0e+NY5uTm1kL2DQEHuxBiJ5pYo+rN7fZQMOZgBiSJw+xs5fTAv390PpHS7ifIrv3DYZjqEHWFB+jf4vkB4gkJdpDpHiGf5e0z7eAg7icSsCJJS044EkUSexKpzOfJowfCSh7z4vjF9+8RgxbE/smcc/+0r1A+zaWoqvt+e7rumQFECW8fDWpDfWU7fRN8ZTN01mbWd9/Jaip23sMq795QkCW9xplQISRr/9S9uLVMc7gh4vkDZPdrmVemCYosNzyq1bH9ugDf5jbXA9exGXJ4i+sB/f9e45wrnCM/5GP4OxXX/Wk5/IWVGAWuK4+VRxjvWft0zsgSwpxdWHc9ULSOtrJDA7GEQZQwWXr11EJ1DK0ubMP0XZE9tuxaZO4FRWZbuyIjq7gNrktws8Z9BcI7//wbzQBzsnygwFSLi778bF8+flYsL2PXlSY0kxDmyva++g1GOdYyQ0rappeEf1HgG9v2Pyyo9YPNGQAA</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">9675db0cc3e513d0cd47bd33e40131ed</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="Currency Integration">3d2b9308c32913d0cd47bd33e401314f</flow>
+        <flow_variables_assigned>active,integration_successful,retry_timeout,retry_count,current_try</flow_variables_assigned>
+        <generation_source/>
+        <logic_definition display_value="Set Flow Variables">4f787d1e0f9b0010ecf0cc52ff767ea0</logic_definition>
+        <order>1</order>
+        <outputs_assigned/>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-29 14:55:08</sys_created_on>
+        <sys_id>822b9308c32913d0cd47bd33e40131c2</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-29 14:55:08</sys_updated_on>
+        <ui_id>ecf204ca-fbf5-4656-ac16-6e14634a34d9</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1aW2/bNhT+K4Se1sxSJFOy5fQpaBYswNYMS9qXuRBIirS5yZJKkUm8IP99h5J8iZukCZAEXcsnS4e371y+D9SBr73K6Nro5rw6bBo5K72Dvz4NPFlaGzxfezL3DjwskiSnIWOYJxHOQ5bHY5pjzOMwwhGh3sAryYLDTMK0vODwfkEKYw0hPOeyqQuy/LhlYnNZ5Ir359VEwXLNlXdwvTP02PMLQnmxDWAXkF7W9p1WVcFJ2Rt+61edK8P3j0nR2JmVyi2S4cDjV5qXOQcIwo4NvAUpc6IrtVxbFCf5aVlsDHNZatjRs5OvGvkvHIqHdp7g4BTj3dj6NeuD05nFEdHkTCvDtFH9VDavJONNF46cC2IK/W7b1k04rbWsShss6xuhxWp5VZhF+b6LhrfeYZUM0Tvdm4++TJVpACSvbSCsZ72b4mxeXf658uJYlm3M+sGiYqRYvxGtlaRGW7zXnpHnu5noTHfmghd8AcdmC1LXspxltaouZHsUOLYIZgW8BKKoLgGird/A5rsqA8gSCY7BftSaPxIlbUh+h21gsT3yQyk/G35iy2siRhinCfeTOMF+nNLUp1xEfkxiSvAkGeOQeDcDr1k27wrSNJtgQhqzz8b62oW2j1LWJqJdwpSs9WFXhAeQWL6y2Vj0xQlPD83z9vem5d7eIYOMN8g6tX/Yeomsl8g0EBik5xyJPGstFf2bMx2gs3YDtDCNRopDRZWIoJaYAbI7ntpCR6VZUPiRDaqEaLhGdIl+jpAs0S9KVQr9CjVf2CPOeBfbFswFkYWNKKraumtQX8fI1ACsVgDVrpl6wdRDRAC3V/Dscn5FFnXBDwCNQs28UhryxNDUhCHOVxMDKJvZjKuAGQVVpoN2ok106xec+tbu1Xu23sUa96dlb541wYzrP1QFedfLn6beVTbEOInjNFNcLqjJwkAozrsz2DLrcjL13rz1bm5uBo9SQDrZCA7Qn88UsfCyxrQ5E6Z4XUVs8awU8V5AXwP8ZMXETjF/EMXEEWeC5mOfkgnoZBSCYg4x93EcjRidhClJ6LMoZhuQDQtpkkzwfVWfjDdFDexXy0zLBYcLzhb5vuTe06n3dRAr6u2iuAdcT7SWiG2st4l2srb2LIufjWWjJAzD1yTak3j2gkTaRPo2kTaxfhUWxWzEYhZFPoV68uNRin3CBfaTkBFMopRgwV/k3nG7AN314xu6ftxKze4tZPyw9PBdiWGVKZ9Z/R4B4bb6rTDcCexpypc45ftOlI/yME0nofDTMOV+LIbCnyQ48VM8jJJwFONJOnxB5evKz+neN6d7bWJ2VU/Qh751WL4Rlx5xBls99wfXI0CsdO82ijuhPU33Rk73vhPdG4kQvo9iClc8OvJjykJQQJr7OKQghOMkSkfxM343fbIk6PC4bq7rTfwYvQnXzXXXCtfNdd1cp5ium+u6ue5u77q57vrhurmum+uUz3Vzne65bq7r5jrd+792c3POZAM4zy2ok9W/dO3AEipTsm3TZaX+sR5ubDf/AbEHEuDvKwAA</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">8fb693ccc3e513d0cd47bd33e4013112</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="Currency Integration">3d2b9308c32913d0cd47bd33e401314f</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="Do the following until">eaeb040687210300e6c2c88fc0e3ec89</logic_definition>
+        <order>5</order>
+        <outputs_assigned/>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-29 14:55:08</sys_created_on>
+        <sys_id>822b9308c32913d0cd47bd33e40131c7</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-29 14:55:09</sys_updated_on>
+        <ui_id>90b674ce-b347-421e-8b38-023ab71ae4c1</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1VXWvbMBT9K0HPxjjx0pS8lZRCYVugLX3ZOqNI14mYLHn6SOoZ//dd+SMJSccWNtjL/GSd+6Fzj+/BNdHeld7ZJ31jrVgrMv/0EhGhAobvNVG0ADInTCsunNCKRGRLpQ9YXedS77ItNYKuJMRCOVgbGrIy6xkDa3Mvm+azT5KUO+Phy/LhtIh5Y0C5zJlqyDxNMYDBjGmvXNPg/VzYUtLq+R/TYBshORZ1kpXUoFIODJnXJyHBkSWfjdPrPHk3S5N0nCbJ1XjCJrM0x+eKzq4ZNpR0BRJTF0davyG/q8oAWWeEWvfn933p4wBqwwOVSZJEBF4dKA7IIqfSQkQKqjh12lRkHuSIiAHKl0pW+4wNiojtSMh9teI7tK2SkJkDDsagi+6PWf9ROji/pY4iF8+cN30q22iB36KThENOvXSLY6xLWJbtmG2JC7r31Vr6Qn3s1CD7BsMOIOItkoAyTBq494Pkjxu9exhY3gnVytIHpWZU7k/UoXgr7wKfmoCEIixEQcsSJc1Ko7eiLUYuRbyWeIjbBeEQjBNTFojHKCyN7xC/beHnfns+YBssxmWwmWVGlMNs7eWkiYit7EJSaw8zorjZNx8YdhP3s2WdPKGkbXSDF2+hH6OJzi2btcDBt/cHg4wOBhlpM0IJoCidHcErAwgrc+a2y4ov88iK0wlb/cwj0+Qtj4y61T93yjD1JXYZ/8ouPfJbfplO/9vlD+3y92zxEta/673XlAmLFJ4Cdj/88EKgws0R7BjaafM1kD9gzQ/LN5MOOgcAAA==</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">252b5308c32913d0cd47bd33e4013188</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="Currency Integration">3d2b9308c32913d0cd47bd33e401314f</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="If">af4e1945c3e232002841b63b12d3ae3e</logic_definition>
+        <order>16</order>
+        <outputs_assigned/>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-29 14:55:09</sys_created_on>
+        <sys_id>822bd308c32913d0cd47bd33e401311c</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-29 14:55:09</sys_updated_on>
+        <ui_id>417b4809-f321-4d83-b971-51291139a455</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1VXWvbMBT9K0HPxvijCWvfSkqh0K2wlr5sxVzLciImS54+kmYm/31XtpyENmPJtse9Wed+nXOlgzuinG2dNU/q2hi+kOTqy0tEuPQYfneEV+SK1AnU6SVNaZ7N8ixJsg8XaTnLyzSrcmCQk4hIaBhmUiUrbrmSRQ9EZAXC+cCdtGyhwYcmNXDBqgnUlukJCDEBa1nT4sSIVNy0AjbPZ5bRJReVZoF/CxqnYxq56t6ETtUjoGQCU+ejoMl9j/xaqd20HjdWc7kI5/vQ5XEEla48qzSJCHu1TFYM+dQgDItIA7ICq/Rmh2gG1YMUe2DJpcV2xCe/Gv4DB2bTqU+sGUqkbAjujkVY5wDXN2ABqThqnQ6pdKk4ZWZYTsVqcMLOD7Eh4aH1UocSC6UYq5Vwjfw0bITsGoy3h4gzSIK1XqmnHnTUj0u1/jyyvOWy30oICkVB7E54yZqXzno+HWGCNdioaKBtcaNFq9WK98XIpYkXAg9xLdQah/r3HAP1xGNcLMS3iN/08DNo7lV8xDZYPNAswXBa9G8f2+GaGNlGxGzMXIAxe5G43eK78xQHyUFcMezHl1DNW3uNk1cs6NhGwUqXMK2naTI9/vQuZkce2IGLuq7Xtgr0Y763R2EcxUsztRPb7VeXJHnVT37vqT9rcp7DTpD5zmHHpZ9jq+w3tvJ3eqKrkiT5b6u/thU3xWCGoG14TP/OVS/eGsPM3a4pN0jtyWN343/MBzb4uDg9hNZKf/Oi9tj2Jx/lXjcRBwAA</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">9d569f88c3e513d0cd47bd33e40131da</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="Currency Integration">3d2b9308c32913d0cd47bd33e401314f</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="End">d176605ea76103004f27b0d2187901c7</logic_definition>
+        <order>3</order>
+        <outputs_assigned/>
+        <parent_ui_id>46dc1923-346d-4838-a016-fdef375d560a</parent_ui_id>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-29 14:55:08</sys_created_on>
+        <sys_id>8e2b9308c32913d0cd47bd33e40131c5</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-29 14:55:08</sys_updated_on>
+        <ui_id>91a681e6-77e1-47da-b0d5-93204299c721</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/6tWyi8tKSgtKQ7JdywuzkzPU7KKjtVRyswDiUHYZYlFmYlJOalQbkpqcmZxZn5eCEjME0ldSmVeYm5mMrJQeX5RdlpOfjlCrBYAD1ouqHEAAAA=</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">a12b5308c32913d0cd47bd33e4013185</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="Currency Integration">3d2b9308c32913d0cd47bd33e401314f</flow>
+        <flow_variables_assigned>integration_successful,integration_error_message</flow_variables_assigned>
+        <generation_source/>
+        <logic_definition display_value="Set Flow Variables">4f787d1e0f9b0010ecf0cc52ff767ea0</logic_definition>
+        <order>13</order>
+        <outputs_assigned/>
+        <parent_ui_id>2dfaafd0-6638-49d6-a4a7-770e716be211</parent_ui_id>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-29 14:55:09</sys_created_on>
+        <sys_id>8e2bd308c32913d0cd47bd33e401311a</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-29 14:55:09</sys_updated_on>
+        <ui_id>1aec1446-1131-4e6a-9b88-93499b7809ed</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1XXU/bMBT9L35uuoQk5eMNgZCQtiGNjpcJRdf2TWvNsYM/gK7iv89O0lLKxobEkCb1zT7XuT73XB9dZUm0d613dqqPrRUzRY6+XY+IUBEL6yURnBwRMiIKGgwroRzODDihVWU9Y2ht7WWI34L08UAW1lzYVsLiagNicyG5wSF/Cyakc2jI0XIr1N2X12XJacpYjmWW85TxYp/yPMcizfKMHoaEEijKlwj9ibBbtDFOtZYIagA+DlmnxuOHM5AWQ0AbHpnmI4L3DhXHQLGOsRFpQHFw2izWiEHgF0o+AvPAoJewgXsrfoRL8714rsZQNMM+tt5Wg3g9XJ+Cg0tnPHPeDEfZXItQRi8Xxxq8dCebWH/goo01RzFjbUDl6nMtfaM+9+qQdYZVs+qh6AE+fdrKNES8DSSxjULEyoYy68u5vvuyquJMqE6zISg1A7negXNGUO8i3yXxYrrdiR76ZS9QYhOurRpoW6FmVWv0reiuCoU145kMm3Et9V2gGN/zGFiUYRy6BOOzgJ928BUYESX5FNKEj+OVX5W48XjePb8MWU35fkLhMEuKLD1I6F6OSV5kE0YP0wMoKXkYEbuwJxKsfRQztLG68bHWXtpBpaprRPcJM6J1x4HULQ6CPIxedBkao03VhHcLM9ww2nOfvdpmNH/RZsVvbLbN6C9ID2azofFqtuW1yxU4+Cx7M59NyjRN39Nqr3LaP7TSWuenTlor/S4uKmHCKWdFUmY1TYo9hgnNJjTJGR5QKEsASN/QRdfRGj2f3eTaTa7d5NpNrt3k2k2u/2NycWTCBp7TSOp89fcVA4vwRgXbhO60+R4rfMQefgK6NSFwxw0AAA==</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_pill_compound action="delete_multiple" query="attached_to=3d2b9308c32913d0cd47bd33e401314f^sys_idNOT IN0a2bd308c32913d0cd47bd33e4013123,462bd308c32913d0cd47bd33e4013123"/>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>3d2b9308c32913d0cd47bd33e401314f</attached_to>
+        <extra_info/>
+        <order>1</order>
+        <prescription/>
+        <source_ui_id>a30d9f50-d12c-4ab8-8295-a0f619849242</source_ui_id>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-29 14:55:09</sys_created_on>
+        <sys_id>0a2bd308c32913d0cd47bd33e4013123</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Reimbursement Management">1e83feadc3919f50cd47bd33e4013149</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-29 14:55:09</sys_updated_on>
+        <transform_compositions>[{"id":"06190ffa23a220103a3339e1d7bf65f9","transformType":null,"transformDefinition":null,"order":0,"parameters":[{"id":null,"name":"number","label":"Number","order":0,"attributes":{"":""},"value":"1","type":"int","defaultValue":"","typeLabel":null,"mandatory":true,"choices":[]}]}]</transform_compositions>
+        <transform_definition_id display_value="add">50980bfa23a220103a3339e1d7bf6510</transform_definition_id>
+        <ui_id>d5b135ac-a788-4f3e-8d73-3c39c2cce47f</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>3d2b9308c32913d0cd47bd33e401314f</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{flow_variable.current_try}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-29 14:55:09</sys_created_on>
+        <sys_id>462bd308c32913d0cd47bd33e4013123</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Reimbursement Management">1e83feadc3919f50cd47bd33e4013149</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-29 14:55:09</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>a30d9f50-d12c-4ab8-8295-a0f619849242</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_flow_variable action="delete_multiple" query="model=3d2b9308c32913d0cd47bd33e401314f^sys_idNOT IN022b9308c32913d0cd47bd33e40131ac,0a2b9308c32913d0cd47bd33e40131b7,0e2b9308c32913d0cd47bd33e401319c,0e2b9308c32913d0cd47bd33e40131b1,822b9308c32913d0cd47bd33e4013196,862b9308c32913d0cd47bd33e40131a4"/>
+    <sys_hub_flow_variable action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=integer,uiTypeLabel=Integer,uiUniqueId=4c6c4c11-b930-4683-aef3-50ca3a18a3fe</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>retry_timeout</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="Integer">integer</internal_type>
+        <label>retry_timeout</label>
+        <mandatory>false</mandatory>
+        <max_length>65000</max_length>
+        <model display_value="Currency Integration">3d2b9308c32913d0cd47bd33e401314f</model>
+        <model_id>3d2b9308c32913d0cd47bd33e401314f</model_id>
+        <model_table>sys_hub_flow_snapshot</model_table>
+        <name>var__m_sys_hub_flow_variable_3d2b9308c32913d0cd47bd33e401314f</name>
+        <next_element/>
+        <order>4</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_variable</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-29 14:55:08</sys_created_on>
+        <sys_id>022b9308c32913d0cd47bd33e40131ac</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="Reimbursement Management">1e83feadc3919f50cd47bd33e4013149</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-29 14:55:08</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_variable>
+    <sys_hub_flow_variable action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=integer,uiTypeLabel=Integer,uiUniqueId=6f06cb4b-50b6-4bc0-80bd-30b08e751864</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>current_try</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="Integer">integer</internal_type>
+        <label>current_try</label>
+        <mandatory>false</mandatory>
+        <max_length>65000</max_length>
+        <model display_value="Currency Integration">3d2b9308c32913d0cd47bd33e401314f</model>
+        <model_id>3d2b9308c32913d0cd47bd33e401314f</model_id>
+        <model_table>sys_hub_flow_snapshot</model_table>
+        <name>var__m_sys_hub_flow_variable_3d2b9308c32913d0cd47bd33e401314f</name>
+        <next_element/>
+        <order>6</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_variable</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-29 14:55:08</sys_created_on>
+        <sys_id>0a2b9308c32913d0cd47bd33e40131b7</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="Reimbursement Management">1e83feadc3919f50cd47bd33e4013149</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-29 14:55:08</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_variable>
+    <sys_hub_flow_variable action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=boolean,uiTypeLabel=True/False,uiUniqueId=9f63385e-5453-48b8-bef1-4a4ba395730a</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice>3</choice>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value>false</default_value>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>active</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="">boolean</internal_type>
+        <label>active</label>
+        <mandatory>false</mandatory>
+        <max_length>32</max_length>
+        <model display_value="Currency Integration">3d2b9308c32913d0cd47bd33e401314f</model>
+        <model_id>3d2b9308c32913d0cd47bd33e401314f</model_id>
+        <model_table>sys_hub_flow_snapshot</model_table>
+        <name>var__m_sys_hub_flow_variable_3d2b9308c32913d0cd47bd33e401314f</name>
+        <next_element/>
+        <order>2</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_variable</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-29 14:55:08</sys_created_on>
+        <sys_id>0e2b9308c32913d0cd47bd33e401319c</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="Reimbursement Management">1e83feadc3919f50cd47bd33e4013149</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-29 14:55:08</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_variable>
+    <sys_hub_flow_variable action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=integer,uiTypeLabel=Integer,uiUniqueId=be08890f-808e-4f2f-9535-832150643982</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>retry_count</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="Integer">integer</internal_type>
+        <label>retry_count</label>
+        <mandatory>false</mandatory>
+        <max_length>65000</max_length>
+        <model display_value="Currency Integration">3d2b9308c32913d0cd47bd33e401314f</model>
+        <model_id>3d2b9308c32913d0cd47bd33e401314f</model_id>
+        <model_table>sys_hub_flow_snapshot</model_table>
+        <name>var__m_sys_hub_flow_variable_3d2b9308c32913d0cd47bd33e401314f</name>
+        <next_element/>
+        <order>5</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_variable</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-29 14:55:08</sys_created_on>
+        <sys_id>0e2b9308c32913d0cd47bd33e40131b1</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="Reimbursement Management">1e83feadc3919f50cd47bd33e4013149</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-29 14:55:08</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_variable>
+    <sys_hub_flow_variable action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=string,uiTypeLabel=String,uiUniqueId=5a6dbdc4-51fb-42ce-b16b-3ce8ba55aaa0</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>integration_error_message</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="String">string</internal_type>
+        <label>integration_error_message</label>
+        <mandatory>false</mandatory>
+        <max_length>65000</max_length>
+        <model display_value="Currency Integration">3d2b9308c32913d0cd47bd33e401314f</model>
+        <model_id>3d2b9308c32913d0cd47bd33e401314f</model_id>
+        <model_table>sys_hub_flow_snapshot</model_table>
+        <name>var__m_sys_hub_flow_variable_3d2b9308c32913d0cd47bd33e401314f</name>
+        <next_element/>
+        <order>1</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_variable</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-29 14:55:08</sys_created_on>
+        <sys_id>822b9308c32913d0cd47bd33e4013196</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="Reimbursement Management">1e83feadc3919f50cd47bd33e4013149</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-29 14:55:08</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_variable>
+    <sys_hub_flow_variable action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=boolean,uiTypeLabel=True/False,uiUniqueId=31ecfbd7-ba91-4108-b23e-3416cb908a5b</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice>3</choice>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value>false</default_value>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>integration_successful</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="">boolean</internal_type>
+        <label>integration_successful</label>
+        <mandatory>false</mandatory>
+        <max_length>32</max_length>
+        <model display_value="Currency Integration">3d2b9308c32913d0cd47bd33e401314f</model>
+        <model_id>3d2b9308c32913d0cd47bd33e401314f</model_id>
+        <model_table>sys_hub_flow_snapshot</model_table>
+        <name>var__m_sys_hub_flow_variable_3d2b9308c32913d0cd47bd33e401314f</name>
+        <next_element/>
+        <order>3</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_variable</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-29 14:55:08</sys_created_on>
+        <sys_id>862b9308c32913d0cd47bd33e40131a4</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="Reimbursement Management">1e83feadc3919f50cd47bd33e4013149</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-29 14:55:08</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_variable>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>integration_successful</element>
+        <help/>
+        <hint/>
+        <label>integration_successful</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_variable_3d2b9308c32913d0cd47bd33e401314f</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-29 14:55:08</sys_created_on>
+        <sys_id>022b9308c32913d0cd47bd33e40131aa</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="Reimbursement Management" source="x_2335448_reimbu_0">1e83feadc3919f50cd47bd33e4013149</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Reimbursement Management">1e83feadc3919f50cd47bd33e4013149</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-29 14:55:08</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>current_try</element>
+        <help/>
+        <hint/>
+        <label>current_try</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_variable_3d2b9308c32913d0cd47bd33e401314f</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-29 14:55:08</sys_created_on>
+        <sys_id>062b9308c32913d0cd47bd33e40131bb</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="Reimbursement Management" source="x_2335448_reimbu_0">1e83feadc3919f50cd47bd33e4013149</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Reimbursement Management">1e83feadc3919f50cd47bd33e4013149</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-29 14:55:08</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>retry_count</element>
+        <help/>
+        <hint/>
+        <label>retry_count</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_variable_3d2b9308c32913d0cd47bd33e401314f</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-29 14:55:08</sys_created_on>
+        <sys_id>0a2b9308c32913d0cd47bd33e40131b5</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="Reimbursement Management" source="x_2335448_reimbu_0">1e83feadc3919f50cd47bd33e4013149</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Reimbursement Management">1e83feadc3919f50cd47bd33e4013149</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-29 14:55:08</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>integration_error_message</element>
+        <help/>
+        <hint/>
+        <label>integration_error_message</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_variable_3d2b9308c32913d0cd47bd33e401314f</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-29 14:55:08</sys_created_on>
+        <sys_id>0e2b9308c32913d0cd47bd33e401319a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="Reimbursement Management" source="x_2335448_reimbu_0">1e83feadc3919f50cd47bd33e4013149</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Reimbursement Management">1e83feadc3919f50cd47bd33e4013149</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-29 14:55:08</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>retry_timeout</element>
+        <help/>
+        <hint/>
+        <label>retry_timeout</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_variable_3d2b9308c32913d0cd47bd33e401314f</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-29 14:55:08</sys_created_on>
+        <sys_id>0e2b9308c32913d0cd47bd33e40131af</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="Reimbursement Management" source="x_2335448_reimbu_0">1e83feadc3919f50cd47bd33e4013149</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Reimbursement Management">1e83feadc3919f50cd47bd33e4013149</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-29 14:55:08</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>active</element>
+        <help/>
+        <hint/>
+        <label>active</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_variable_3d2b9308c32913d0cd47bd33e401314f</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-29 14:55:08</sys_created_on>
+        <sys_id>862b9308c32913d0cd47bd33e40131a2</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="Reimbursement Management" source="x_2335448_reimbu_0">1e83feadc3919f50cd47bd33e4013149</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Reimbursement Management">1e83feadc3919f50cd47bd33e4013149</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-29 14:55:08</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_variable_3d2b9308c32913d0cd47bd33e401314f"/>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>table_name</element>
+        <help/>
+        <hint/>
+        <label>Table Name</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_3d2b9308c32913d0cd47bd33e401314f</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-29 14:55:08</sys_created_on>
+        <sys_id>792b9308c32913d0cd47bd33e4013171</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="Reimbursement Management" source="x_2335448_reimbu_0">1e83feadc3919f50cd47bd33e4013149</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Reimbursement Management">1e83feadc3919f50cd47bd33e4013149</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-29 14:55:08</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>current</element>
+        <help/>
+        <hint/>
+        <label>Record</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_3d2b9308c32913d0cd47bd33e401314f</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-29 14:55:08</sys_created_on>
+        <sys_id>f12b9308c32913d0cd47bd33e4013166</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="Reimbursement Management" source="x_2335448_reimbu_0">1e83feadc3919f50cd47bd33e4013149</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Reimbursement Management">1e83feadc3919f50cd47bd33e4013149</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-29 14:55:08</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_input_3d2b9308c32913d0cd47bd33e401314f"/>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_output_3d2b9308c32913d0cd47bd33e401314f"/>
+    <sys_hub_flow action="UPDATE">
+        <sys_id>95441b88c3e513d0cd47bd33e4013186</sys_id>
+        <latest_snapshot>3d2b9308c32913d0cd47bd33e401314f</latest_snapshot>
+        <compiler_build>glide-australia-02-11-2026__patch7w47-11-13-2026_11-18-2026_1917.zip</compiler_build>
+        <version_record/>
+    </sys_hub_flow>
+    <sys_flow_trigger_plan action="delete_multiple" query="plan_id=95441b88c3e513d0cd47bd33e4013186^sys_idNOT IN962bd308c32913d0cd47bd33e40131ac"/>
+    <sys_flow_trigger_plan action="INSERT_OR_UPDATE">
+        <binding_strategy>com.snc.process_flow.engine.binding.OncePerRecord</binding_strategy>
+        <plan>{"@class":"com.snc.process_flow.engine.serialization.plan_data.ChunkingPlanData","chunk_data":{"table":"sys_flow_trigger_plan","id":"962bd308c32913d0cd47bd33e40131ac","name":"plan","plan_signature":null},"plan_data":"CHUNKING_PLAN"}</plan>
+        <plan_id>95441b88c3e513d0cd47bd33e4013186</plan_id>
+        <snapshot>3ac7ffc8c3e913d0cd47bd33e40131de</snapshot>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-29 14:55:10</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>962bd308c32913d0cd47bd33e40131ac</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_overrides/>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-29 14:55:10</sys_updated_on>
+        <trigger display_value="">522bd308c32913d0cd47bd33e40131aa</trigger>
+    </sys_flow_trigger_plan>
+    <sys_flow_subflow_plan action="delete_multiple" query="plan_id=95441b88c3e513d0cd47bd33e4013186"/>
+</record_update>
